@@ -129,6 +129,7 @@ img {
   align-items: center;
   justify-content: space-between;
   height: 68px;
+  position: relative;
 }
 
 .brand-logo {
@@ -139,6 +140,8 @@ img {
   font-weight: 800;
   color: var(--secondary);
   letter-spacing: -0.02em;
+  flex-shrink: 0;
+  z-index: 2;
 }
 
 .brand-badge {
@@ -150,11 +153,19 @@ img {
   font-weight: 600;
 }
 
+.nav-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.35rem;
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .nav-link {
@@ -163,6 +174,7 @@ img {
   font-size: 0.95rem;
   padding: 0.5rem 0.25rem;
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -172,12 +184,20 @@ img {
 .nav-link.active::after {
   content: "";
   position: absolute;
-  bottom: 0;
+  bottom: -4px;
   left: 0;
   right: 0;
   height: 2px;
   background-color: var(--primary);
   border-radius: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  z-index: 2;
 }
 
 .btn-header-cta {
@@ -188,6 +208,7 @@ img {
   padding: 0.45rem 1rem;
   border-radius: var(--radius-sm);
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .btn-header-cta:hover {
@@ -199,11 +220,30 @@ img {
   display: none;
   background: none;
   border: 1px solid var(--border);
-  padding: 0.5rem 0.75rem;
+  padding: 0.45rem 0.65rem;
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 1.25rem;
   color: var(--text-dark);
+}
+
+/* 桌面端将导航菜单移至正中间，打造对称均衡的高级质感 */
+@media (min-width: 992px) {
+  .nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 991px) {
+  .nav-center {
+    flex: 1;
+    margin: 0 1rem;
+  }
+  .nav-menu {
+    gap: 0.85rem;
+  }
 }
 
 /* Hero Section */
@@ -854,7 +894,7 @@ img {
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   
   .menu-toggle { display: block; }
-  .nav-menu {
+  .nav-center {
     display: none;
     position: absolute;
     top: 68px;
@@ -862,14 +902,19 @@ img {
     right: 0;
     background: #ffffff;
     border-bottom: 1px solid var(--border);
-    flex-direction: column;
     padding: 1.25rem;
     box-shadow: var(--shadow-lg);
-    gap: 0.75rem;
+    z-index: 99;
   }
   
-  .nav-menu.is-active {
-    display: flex;
+  .nav-center.is-active {
+    display: block;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
   
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }

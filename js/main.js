@@ -5,19 +5,19 @@
 document.addEventListener('DOMContentLoaded', () => {
   // 1. 移动端折叠导航菜单
   const menuToggle = document.querySelector('.menu-toggle');
-  const navMenu = document.querySelector('.nav-menu');
+  const navCenter = document.querySelector('.nav-center') || document.querySelector('.nav-menu');
 
-  if (menuToggle && navMenu) {
+  if (menuToggle && navCenter) {
     menuToggle.addEventListener('click', () => {
-      const isExpanded = navMenu.classList.toggle('is-active');
+      const isExpanded = navCenter.classList.toggle('is-active');
       menuToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
       menuToggle.innerHTML = isExpanded ? '✕' : '☰';
     });
 
     // 点击菜单外部自动收起
     document.addEventListener('click', (e) => {
-      if (!menuToggle.contains(e.target) && !navMenu.contains(e.target) && navMenu.classList.contains('is-active')) {
-        navMenu.classList.remove('is-active');
+      if (!menuToggle.contains(e.target) && !navCenter.contains(e.target) && navCenter.classList.contains('is-active')) {
+        navCenter.classList.remove('is-active');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.innerHTML = '☰';
       }
