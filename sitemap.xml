@@ -72,36 +72,90 @@
     <priority>0.85</priority>
   </url>
 
-  <!-- 独立评测 -->
+  <!-- 独立评测 (14大精选品牌) -->
   <url>
-    <loc>https://wallzhihu.blog/review/tagvpn.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://wallzhihu.blog/review/invisible.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://wallzhihu.blog/review/flyingbird.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://wallzhihu.blog/review/breezenet.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://wallzhihu.blog/review/kuaigou.html</loc>
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wallzhihu.blog/review/wgetcloud.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://wallzhihu.blog/review/flashleap.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://wallzhihu.blog/review/nebula.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <loc>https://wallzhihu.blog/review/wavenet.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/twilight.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/flycat.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/worryfree.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/civet.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/kuajie.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/laddercloud.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/lingdong.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/gcvip.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/firefly.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wallzhihu.blog/review/flyv.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- 对比工具 -->
