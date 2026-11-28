@@ -5,13 +5,27 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 
 export async function getStaticPaths() {
   const blogs = await getCollection('blog');
-  return blogs.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }));
+  const total = blogs.length;
+  return blogs.map((entry, index) => {
+    // 循环衔接上一篇和下一篇，确保读者无死角无限连读
+    const prev = index > 0 ? blogs[index - 1] : blogs[total - 1];
+    const next = index < total - 1 ? blogs[index + 1] : blogs[0];
+    
+    // 选取 3 篇相关深度推荐阅读
+    const related = [
+      blogs[(index + 3) % total],
+      blogs[(index + 7) % total],
+      blogs[(index + 13) % total],
+    ].filter(Boolean);
+
+    return {
+      params: { slug: entry.slug },
+      props: { entry, prev, next, related },
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, prev, next, related } = Astro.props;
 const { Content } = await entry.render();
 
 const title = `${entry.data.title} | WallZhihu`;
@@ -33,6 +47,10 @@ const faqs = entry.data.faqs?.map(f => ({ question: f.q, answer: f.a })) || [];
   faqs={faqs}
   breadcrumbText="博客专栏"
   breadcrumbHref="/blog/"
+  prev={prev}
+  next={next}
+  related={related}
+  basePath="/blog/"
 >
   <Content />
 </ArticleLayout>

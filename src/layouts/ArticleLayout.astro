@@ -2,6 +2,7 @@
 // src/layouts/ArticleLayout.astro
 import BaseLayout from './BaseLayout.astro';
 import FaqAccordion, { type FAQItem } from '../components/FaqAccordion.astro';
+import { airports } from '../data/airports';
 
 export interface Props {
   title: string;
@@ -15,6 +16,10 @@ export interface Props {
   faqs?: FAQItem[];
   breadcrumbText?: string;
   breadcrumbHref?: string;
+  prev?: { slug: string; data: { title: string; category?: string } };
+  next?: { slug: string; data: { title: string; category?: string } };
+  related?: Array<{ slug: string; data: { title: string; description?: string; category?: string; date?: string } }>;
+  basePath?: string;
 }
 
 const {
@@ -29,14 +34,18 @@ const {
   faqs = [],
   breadcrumbText = '专栏文章',
   breadcrumbHref = '/blog/',
+  prev,
+  next,
+  related = [],
+  basePath = '/blog/',
 } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} keywords={keywords} type="article">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     
-    <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-xs text-slate-600 mb-6 font-medium">
+    <!-- Breadcrumb Navigation -->
+    <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
       <a href="/" class="hover:text-blue-600 transition-colors">首页</a>
       <span class="text-slate-300">/</span>
       <a href={breadcrumbHref} class="hover:text-blue-600 transition-colors">{breadcrumbText}</a>
@@ -52,7 +61,7 @@ const {
       <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
         {h1}
       </h1>
-      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500">
         <span>作者：WallZhihu 独立评测编辑部</span>
         <span>•</span>
         <span>发布日期：{date}</span>
@@ -97,16 +106,147 @@ const {
       </section>
     )}
 
-    <!-- Bottom Navigation / Links -->
-    <div class="mt-12 p-6 bg-slate-50 rounded-2xl border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-2">
-      <div class="font-bold text-slate-800">下一步推荐与相关工具：</div>
-      <ul class="space-y-1.5 list-disc list-inside">
-        <li>挑选高性价比平价套餐：<a href="/recommend/budget.html" class="text-blue-600 hover:underline">《2026 高性价比机场推荐》</a></li>
-        <li>查看 14 大主流品牌天梯榜单：<a href="/ranking/overall.html" class="text-blue-600 hover:underline">《全网机场节点综合实力排行榜》</a></li>
-        <li>多品牌实时参数对比：<a href="/compare/" class="text-blue-600 hover:underline">《机场多维横向参数对比工具》</a></li>
-        <li>零基础客户端上手：<a href="/guides/windows.html" class="text-blue-600 hover:underline">Windows 配置教程</a> · <a href="/guides/ios.html" class="text-blue-600 hover:underline">iOS 小火箭配置教程</a></li>
-      </ul>
-    </div>
+    <!-- 1. Previous / Next Article Navigation (上一篇 / 下一篇) -->
+    {(prev || next) && (
+      <nav class="mt-12 pt-8 border-t border-slate-200" aria-label="文章翻页与连读导航">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">文章连续阅读导航</span>
+          <a href={breadcrumbHref} class="text-xs font-semibold text-blue-600 hover:underline">
+            {breadcrumbText}全部目录 →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Previous Article Card -->
+          {prev && (
+            <a
+              href={`${basePath}${prev.slug}.html`}
+              class="group flex flex-col justify-between p-5 rounded-2xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 hover:shadow-sm transition-all duration-200"
+            >
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 group-hover:text-blue-600 mb-2">
+                  <span class="flex items-center gap-1">
+                    <span>←</span>
+                    <span>上一篇</span>
+                  </span>
+                  {prev.data.category && (
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 text-slate-600">
+                      {prev.data.category}
+                    </span>
+                  )}
+                </div>
+                <div class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-blue-600 line-clamp-2 leading-snug">
+                  {prev.data.title}
+                </div>
+              </div>
+              <span class="text-xs text-slate-400 group-hover:text-blue-500 mt-3 font-medium flex items-center gap-1">
+                <span>点击阅读上篇</span>
+              </span>
+            </a>
+          )}
+
+          <!-- Next Article Card (High emphasis for continuous browsing) -->
+          {next && (
+            <a
+              href={`${basePath}${next.slug}.html`}
+              class="group flex flex-col justify-between p-5 rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-white via-white to-blue-50/40 hover:border-blue-500 hover:shadow-md transition-all duration-200"
+            >
+              <div>
+                <div class="flex items-center justify-between text-xs font-bold text-blue-600 mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px]">
+                    <span>下一篇精彩推荐</span>
+                    <span class="animate-pulse">→</span>
+                  </span>
+                  {next.data.category && (
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-blue-200 text-blue-700 font-semibold">
+                      {next.data.category}
+                    </span>
+                  )}
+                </div>
+                <div class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 line-clamp-2 leading-snug">
+                  {next.data.title}
+                </div>
+              </div>
+              <div class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 group-hover:translate-x-1 transition-transform mt-3">
+                <span>立即跳转阅读下一篇</span>
+                <span>→</span>
+              </div>
+            </a>
+          )}
+
+        </div>
+      </nav>
+    )}
+
+    <!-- 2. Related Articles Grid (相关深度阅读推荐) -->
+    {related && related.length > 0 && (
+      <div class="mt-8 pt-6 border-t border-slate-100">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="text-blue-600">📚</span>
+          <span>相关主题推荐阅读</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          {related.map((item) => (
+            <a
+              href={`${basePath}${item.slug}.html`}
+              class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-sm transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <span class="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                  {item.data.category || '精选'}
+                </span>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-blue-600 mt-2 line-clamp-2 leading-snug">
+                  {item.data.title}
+                </h4>
+              </div>
+              <span class="text-[11px] text-blue-500 font-medium mt-3 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <span>阅读全文</span>
+                <span>→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- 3. Internal Linking Matrix: 14 Brand Reviews & Hubs (Bing SEO & Site Navigation) -->
+    <section class="mt-10 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+          <span class="text-amber-500">⚡</span>
+          <span>已核验 14 大主流机场品牌评测速览：</span>
+        </div>
+        <a href="/ranking/overall.html" class="text-xs text-blue-600 hover:underline font-semibold">
+          查看 2026 全网综合天梯榜 →
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        {airports.map((ap) => (
+          <a
+            href={`/review/${ap.slug}.html`}
+            class="px-2.5 py-1 text-xs rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors font-medium shadow-2xs"
+          >
+            {ap.name}
+          </a>
+        ))}
+      </div>
+      
+      <!-- Core Topic Link Strip -->
+      <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold">
+        <a href="/recommend/budget.html" class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-blue-600 text-center hover:border-blue-300 transition-colors">
+          💰 平价性价比推荐
+        </a>
+        <a href="/recommend/stable.html" class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-blue-600 text-center hover:border-blue-300 transition-colors">
+          🛡️ 稳定专线防封锁
+        </a>
+        <a href="/compare/" class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-blue-600 text-center hover:border-blue-300 transition-colors">
+          ⚖️ 多品牌横向对比
+        </a>
+        <a href="/guides/windows.html" class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-blue-600 text-center hover:border-blue-300 transition-colors">
+          💻 客户端配置教程
+        </a>
+      </div>
+    </section>
 
   </div>
 </BaseLayout>

@@ -5,13 +5,27 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
-  return guides.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }));
+  const total = guides.length;
+  return guides.map((entry, index) => {
+    // 循环衔接上一篇和下一篇教程
+    const prev = index > 0 ? guides[index - 1] : guides[total - 1];
+    const next = index < total - 1 ? guides[index + 1] : guides[0];
+    
+    // 选取 3 篇相关推荐教程
+    const related = [
+      guides[(index + 2) % total],
+      guides[(index + 5) % total],
+      guides[(index + 9) % total],
+    ].filter(Boolean);
+
+    return {
+      params: { slug: entry.slug },
+      props: { entry, prev, next, related },
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, prev, next, related } = Astro.props;
 const { Content } = await entry.render();
 
 const title = `${entry.data.title} | WallZhihu`;
@@ -33,6 +47,10 @@ const faqs = entry.data.faqs?.map(f => ({ question: f.q, answer: f.a })) || [];
   faqs={faqs}
   breadcrumbText="教程中心"
   breadcrumbHref="/guides/"
+  prev={prev}
+  next={next}
+  related={related}
+  basePath="/guides/"
 >
   <Content />
 </ArticleLayout>
