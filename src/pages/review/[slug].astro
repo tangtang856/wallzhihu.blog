@@ -58,8 +58,95 @@ const faqs = [
 ---
 
 <BaseLayout title={title} description={desc} keywords={keywords} type="article">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative">
     
+    <!-- Right Floating Sticky Sidebar (Desktop: Directly in the right margin area) -->
+    <aside class="hidden min-[1240px]:block absolute left-[calc(100%+1.5rem)] top-8 w-60 2xl:w-68" aria-label="快捷连续评测导航">
+      <div class="sticky top-24 space-y-3.5">
+        
+        <!-- Next Airport Hero Card -->
+        <div class="p-5 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-cyan-500/40 shadow-2xl shadow-cyan-500/10 text-white group/card hover:border-cyan-400 transition-all">
+          <div class="flex items-center justify-between text-xs font-bold text-cyan-400 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[11px] border border-cyan-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span>下一家机场</span>
+              <span>→</span>
+            </span>
+            <span class="text-amber-400 font-extrabold text-xs">★ {nextAirport.rating}</span>
+          </div>
+
+          <div class="font-extrabold text-base text-white group-hover/card:text-cyan-300 transition-colors mb-1">
+            {nextAirport.name}
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-300 mb-2">
+            <span class="text-cyan-300 font-bold">{nextAirport.price}</span>
+            <span>•</span>
+            <span class="text-slate-400">{nextAirport.data}</span>
+          </div>
+
+          <div class="text-[11px] text-slate-300 bg-slate-800/80 rounded-lg p-2 mb-3 leading-relaxed border border-white/10 truncate">
+            {nextAirport.line}
+          </div>
+
+          <a
+            href={`/review/${nextAirport.slug}.html`}
+            class="group/btn flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 shadow-md shadow-cyan-500/25 active:scale-95 transition-all font-sans"
+          >
+            <span>立即跳转下一家</span>
+            <span class="group-hover/btn:translate-x-1 transition-transform">→</span>
+          </a>
+        </div>
+
+        <!-- Previous Airport Quick Jump -->
+        <a
+          href={`/review/${prevAirport.slug}.html`}
+          class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 backdrop-blur-md border border-white/15 hover:border-cyan-400/50 hover:bg-slate-800 transition-all text-xs text-slate-300 group"
+        >
+          <span class="flex items-center gap-1.5 text-slate-400 group-hover:text-cyan-300 truncate">
+            <span>←</span>
+            <span>上一家：</span>
+            <strong class="text-white group-hover:text-cyan-300 truncate">{prevAirport.shortName}</strong>
+          </span>
+          <span class="text-[11px] text-cyan-400 font-semibold flex-shrink-0">{prevAirport.price}</span>
+        </a>
+
+        <!-- Quick 14 Brand Directory List -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 shadow-xl text-xs">
+          <div class="flex items-center justify-between text-slate-300 font-bold mb-2 pb-2 border-b border-white/10">
+            <span class="text-slate-200">14 大品牌快速跳转</span>
+            <a href="/ranking/overall.html" class="text-[10px] text-cyan-400 hover:underline">天梯总榜 →</a>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 max-h-52 overflow-y-auto pr-1">
+            {otherAirports.concat([airport]).sort((a,b) => b.rating - a.rating).map((item) => (
+              <a
+                href={`/review/${item.slug}.html`}
+                class={`px-2 py-1.5 rounded-lg text-center text-[11px] truncate transition-colors ${
+                  item.id === airport.id
+                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold'
+                    : 'bg-slate-800/60 text-slate-300 hover:bg-slate-800 hover:text-white border border-white/5'
+                }`}
+              >
+                {item.shortName}
+              </a>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Mobile Floating Next Airport Button (Screens < 1240px) -->
+    <a
+      href={`/review/${nextAirport.slug}.html`}
+      class="min-[1240px]:hidden fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white font-bold text-xs shadow-xl shadow-cyan-500/30 border border-cyan-400/50 active:scale-95 transition-all"
+      aria-label="跳转到下一家机场评测"
+    >
+      <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+      <span>下一家: {nextAirport.shortName}</span>
+      <span class="text-sm">→</span>
+    </a>
+
     <!-- Outer Card: Frosted Glass Container -->
     <div class="bg-slate-900/85 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-10 shadow-2xl text-slate-200">
 
