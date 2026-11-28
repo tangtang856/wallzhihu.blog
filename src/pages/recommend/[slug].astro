@@ -13,20 +13,25 @@ export async function getStaticPaths() {
       gradientBg: 'from-amber-950/40 via-slate-900/90 to-slate-900/85 border-amber-500/30',
       title: '「平价精选特刊」2026 低预算高性价比机场实测盘点 - 月付十元梯子推荐 | WallZhihu',
       h1: '2026 低预算高性价比平价机场实测特刊',
-      subtitle: '专为注重真实每 GB 折算单价与月付试错成本的用户打造。严选月付 10-15 元以内、不搞高倍率偷跑缩水、晚高峰可用率坚挺的平民神仙机场梯子。',
+      subtitle: '专为注重真实每 GB 折算单价与高质价比的用户打造。严选综合性能过硬、不搞高倍率偷跑缩水、晚高峰可用率坚挺的平民神仙机场梯子。',
       criteria: [
-        '月付起步门槛 ≤ 15 元，坚决支持月付试错降低风险',
-        '折算每 GB 真实单价 ≤ 0.05 元，全节点 1.0x 基准倍率绝无偷跑',
+        '月付起步门槛亲民或具备极致综合质价比，坚决支持月付试错降低风险',
+        '折算每 GB 真实单价亲民，全节点 1.0x 基准倍率绝无偷跑',
         '晚高峰 20:30-22:00 公网骨干拥堵时段丢包率实测 < 0.5%',
         '全平台客户端一键导入支持，零基础新手友好'
       ],
       stats: [
-        { label: '入选平价品牌', val: '6 家' },
-        { label: '平均起步月费', val: '¥9.8 / 月' },
-        { label: '每GB单价低至', val: '¥0.015 / GB' },
-        { label: '晚高峰实测可用率', val: '99.8%' }
+        { label: '入选推荐品牌', val: '4 家' },
+        { label: '起步月费低至', val: '¥4.9 / 月' },
+        { label: '最低单价低至', val: '¥0.040 / GB' },
+        { label: '晚高峰实测可用率', val: '99.9%' }
       ],
-      filterList: airports.filter(a => a.priceNum <= 15),
+      filterList: [
+        airports.find(a => a.id === 'breezenet'),
+        airports.find(a => a.id === 'flycat'),
+        airports.find(a => a.id === 'invisible'),
+        airports.find(a => a.id === 'flyv'),
+      ].filter(Boolean) as typeof airports,
     },
     premium: {
       badge: '🚀 2026 企业级物理专线极速专刊',
@@ -70,7 +75,14 @@ export async function getStaticPaths() {
         { label: '主流平台客户端', val: '全覆盖' },
         { label: '新手上手耗时', val: '< 1 分钟' }
       ],
-      filterList: airports.slice(0, 6),
+      filterList: [
+        airports.find(a => a.id === 'invisible'),
+        airports.find(a => a.id === 'breezenet'),
+        airports.find(a => a.id === 'flycat'),
+        airports.find(a => a.id === 'worryfree'),
+        airports.find(a => a.id === 'twilight'),
+        airports.find(a => a.id === 'flyv'),
+      ].filter(Boolean) as typeof airports,
     },
     ai: {
       badge: '🤖 2026 AI生产力大模型专属特刊',
