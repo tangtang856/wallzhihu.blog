@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clash Verge Rev 进阶分流与策略组配置实战 | WallZhihu 教程</title>
+  <meta name="description" content="深度解析Clash Verge Rev高级分流规则定制。涵盖Merge脚本扩展、自定义代理策略组、国内外分流优化与免代理白名单设置。">
+  <meta name="keywords" content="Clash Verge Rev进阶, 策略组配置, 扩展配置, Clash分流规则, Merge脚本">
+  <link rel="canonical" href="https://wallzhihu.blog/guides/clash-verge-rev-advanced.html">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wallzhihu.blog/guides/clash-verge-rev-advanced.html">
+  <meta property="og:title" content="Clash Verge Rev 进阶分流与策略组配置实战 | WallZhihu 教程">
+  <meta property="og:description" content="深度解析Clash Verge Rev高级分流规则定制。涵盖Merge脚本扩展、自定义代理策略组、国内外分流优化与免代理白名单设置。">
+  
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo">
+        <span>WallZhihu</span>
+        <span class="brand-badge">2026 节点指南</span>
+      </a>
+
+      <!-- 居中主导航菜单 -->
+      <nav class="nav-center">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">首页</a></li>
+          <li><a href="../recommend/budget.html" class="nav-link">机场推荐</a></li>
+          <li><a href="../ranking/overall.html" class="nav-link">机场排行</a></li>
+          <li><a href="../review/invisible.html" class="nav-link">机场评测</a></li>
+          <li><a href="../compare/index.html" class="nav-link">机场对比</a></li>
+          <li><a href="windows.html" class="nav-link active">使用教程</a></li>
+          <li><a href="../blog/how-to-choose-airport.html" class="nav-link">博客文章</a></li>
+        </ul>
+      </nav>
+
+      <!-- 右侧快捷操作与移动端切换 -->
+      <div class="header-actions">
+        <a href="../compare/index.html" class="btn-header-cta">对比工具</a>
+        <button class="menu-toggle" aria-label="切换菜单" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <ul class="breadcrumb">
+      <li><a href="../index.html">首页</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li><a href="windows.html">教程中心</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li>Clash Verge Rev 进阶分流与策略组配置实战</li>
+    </ul>
+  </div>
+
+  <main class="container prose-container" style="padding-bottom: 4rem;">
+    <div class="article-header">
+      <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+        <span class="badge badge-primary">进阶实战</span>
+        <span class="badge badge-success">实战图文教学</span>
+      </div>
+      <h1 style="margin-top: 0.5rem;">Clash Verge Rev 进阶分流与策略组配置实战</h1>
+      <div class="article-meta">
+        <span>作者：WallZhihu 官方技术组</span>
+        <span>发布日期：2026-11-22</span>
+        <span>建议阅读：8 分钟</span>
+        <span>适用平台：Windows / macOS / Linux</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 本教程核心要点</div>
+      <p style="margin: 0; font-size: 0.95rem; color: var(--text-dark);">
+        利用 Clash Verge Rev 强大的 Merge 扩展配置功能，无需修改原始订阅即可实现永久生效的自定义分流策略与广告拦截规则。
+      </p>
+    </div>
+
+    <div class="article-content">
+
+      <h2>一、为什么需要使用 Merge 扩展配置？</h2>
+      <p>当机场每次更新订阅时，远程配置文件会完全覆盖本地修改。利用 Clash Verge Rev 的 Merge 预处理机制，可以将个人规则（如固定某个域名走特定节点）持久化注入，订阅更新也绝不丢失自定义规则。</p>
+
+      <h2>二、实操编写个性化 Merge 脚本</h2>
+      <p>在客户端点击【订阅】→ 右键订阅选择【编辑扩展配置】。输入标准 YAML 规则段落，例如将 ChatGPT 域名绑定至美国专线节点策略组：<code>rules: [ "DOMAIN-SUFFIX,openai.com,美国节点" ]</code>。</p>
+
+      <h2>三、策略组故障转移与负载均衡设置</h2>
+      <p>配置 fallback 或 url-test 策略组，设定每 300 秒对谷歌目标网址测速一次，当主力专线节点偶发故障时，系统将在毫秒级自动切换至备用节点。</p>
+
+      <h2>四、常见疑问与故障排查 (FAQ)</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Merge 扩展配置报错 syntax error 怎么排查？</span>
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          YAML 语法对缩进极其严格，不能混用 Tab 键与空格，每级缩进必须严格为 2 个纯空格。
+        </div>
+      </div>
+
+      <h2>五、相关实用工具与节点推荐</h2>
+      <p>完成客户端配置后，您可以搭配高可用节点畅享高速连接：</p>
+      <ul>
+        <li>查看 14 大主流品牌天梯榜单：<a href="../ranking/overall.html">《2026 全网优质机场节点综合实力排行榜》</a></li>
+        <li>挑选高性价比平价套餐：<a href="../recommend/budget.html">《2026 高性价比与平价实用机场推荐》</a></li>
+        <li>多品牌实时参数对比：<a href="../compare/index.html">《机场多维横向参数对比工具》</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 WallZhihu.blog · <a href="../index.html" style="color: #94a3b8;">返回首页</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

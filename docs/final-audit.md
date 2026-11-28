@@ -15,17 +15,17 @@
 
 | 验收项目 | 测试脚本 / 工具 | 审计状态 | 详细说明 |
 | :--- | :--- | :---: | :--- |
-| **缺失 Title 检查** | `scripts/audit-seo.js` | **PASS** | 扫描全站 46 个页面，0 个页面缺失 Title |
-| **重复 Title 检查** | `scripts/audit-seo.js` | **PASS** | 46 个页面 Title 具备唯一性与独立针对性，0 个重复 |
-| **缺失 Description 检查** | `scripts/audit-seo.js` | **PASS** | 46 个页面均配置了详实的 Meta Description |
+| **缺失 Title 检查** | `scripts/audit-seo.js` | **PASS** | 扫描全站 173 个页面，0 个页面缺失 Title |
+| **重复 Title 检查** | `scripts/audit-seo.js` | **PASS** | 173 个页面 Title 具备唯一性与独立针对性，0 个重复 |
+| **缺失 Description 检查** | `scripts/audit-seo.js` | **PASS** | 173 个页面均配置了详实的 Meta Description |
 | **多个 H1 冲突检查** | `scripts/audit-seo.js` | **PASS** | 每个页面均且仅有一个核心 `<h1>` 标签，层级规范 |
 | **错误 Canonical 检查** | `scripts/audit-seo.js` | **PASS** | 全部指向正式域名 `https://wallzhihu.blog/...`，无本地或测试域名残留 |
 | **错误 Robots 声明** | `scripts/audit-seo.js` | **PASS** | 公开页面设为 `index, follow`，404 页面设为 `noindex, nofollow` |
-| **失效内链 (404) 检查** | `scripts/check-links.js` | **PASS** | 检查全站 942 个内部跳转与资源引用，0 个死链 |
+| **失效内链 (404) 检查** | `scripts/check-links.js` | **PASS** | 检查全站 6,135 个内部跳转与资源引用，0 个死链 |
 | **严格相对路径合规** | `scripts/check-links.js` | **PASS** | 严禁以 `/` 开头的根绝对路径，本地直接双击与生产完美跳转 |
-| **空白页面检查** | `scripts/validate-content.js` | **PASS** | 46 个页面体积均充实完整（> 500 字节），无空模板 |
+| **空白页面检查** | `scripts/validate-content.js` | **PASS** | 173 个页面体积均充实完整（> 500 字节），无空模板 |
 | **未替换变量检查** | `scripts/audit-seo.js` | **PASS** | 全站 HTML 中 0 处残留 `{{` 或 `}}` 模板变量 |
-| **Sitemap 规范检查** | `scripts/audit-seo.js` | **PASS** | 45 个正式页面已索引入 `sitemap.xml`，已排除 404 页面 |
+| **Sitemap 规范检查** | `scripts/audit-seo.js` | **PASS** | 172 个正式页面已索引入 `sitemap.xml`，已排除 404 页面 |
 | **Robots.txt 配置** | `scripts/audit-seo.js` | **PASS** | 正确声明 Sitemap 并对 Bingbot 允许全量抓取 |
 | **结构化数据 Schema** | Manual Code Inspection | **PASS** | 首页与核心专题具备 WebSite 与 Organization JSON-LD |
 | **虚构数据防范** | `scripts/validate-content.js` | **PASS** | 评测与排行榜标明数据来源与核验状态，缺失数据标注“尚未核实” |

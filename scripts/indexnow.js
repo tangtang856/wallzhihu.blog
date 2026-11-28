@@ -71,11 +71,13 @@ const payload = JSON.stringify({
   urlList: urlsToSubmit
 });
 
+const endpoint = config.endpoint || 'https://api.indexnow.org/indexnow';
+
 // 4. 发送 HTTP 请求并支持重试
 function submitWithRetry(attempt = 1, maxAttempts = 3) {
-  console.log(`正在向 ${config.endpoint} 发送请求 (第 ${attempt}/${maxAttempts} 次尝试)...`);
+  console.log(`正在向 ${endpoint} 发送请求 (第 ${attempt}/${maxAttempts} 次尝试)...`);
 
-  const urlObj = new URL(config.endpoint);
+  const urlObj = new URL(endpoint);
   const options = {
     hostname: urlObj.hostname,
     port: 443,
