@@ -52,11 +52,126 @@ const currentPath = Astro.url.pathname;
       })}
     </nav>
 
-    <!-- Header Actions -->
-    <div class="flex items-center gap-3">
+    <!-- Header Actions (Contact Us + Compare Tool) -->
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      
+      <!-- Contact Us Dropdown Button (Exactly in the user-specified position) -->
+      <div class="relative" id="contact-dropdown-wrapper">
+        <button
+          id="contact-menu-button"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 hover:border-blue-300 rounded-xl shadow-xs transition-all duration-150 active:scale-95 group focus:outline-none"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <svg class="w-3.5 h-3.5 text-blue-600 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          <span>联络我们</span>
+          <svg class="w-3 h-3 text-slate-400 group-hover:text-blue-600 transition-transform duration-200" id="contact-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Card -->
+        <div
+          id="contact-dropdown-menu"
+          class="hidden absolute right-0 mt-2 w-80 sm:w-88 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-50 animate-fade-in divide-y divide-slate-100"
+        >
+          <!-- Header info -->
+          <div class="pb-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                Official Support & Inquiry
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>在线服务中</span>
+              </span>
+            </div>
+            <h4 class="text-sm font-extrabold text-slate-900 leading-snug">
+              商务合作 · 节点纠错 · 技术咨询
+            </h4>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              优质服务商入驻核验、测评数据勘误反馈及专属出海咨询。
+            </p>
+          </div>
+
+          <!-- Channel 1: Telegram -->
+          <div class="py-3">
+            <a
+              href="https://t.me/xintangtang"
+              target="_blank"
+              rel="noopener nofollow"
+              class="group flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/80 border border-slate-200/80 hover:border-blue-300 transition-all duration-150"
+            >
+              <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                </svg>
+              </div>
+              <div class="flex-grow">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Telegram 官方客服</span>
+                  <span class="text-[10px] font-semibold text-sky-600 bg-sky-50 px-1.5 py-0.2 rounded">立即直达</span>
+                </div>
+                <div class="text-xs font-mono font-bold text-sky-700 mt-0.5">@xintangtang</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">专属 1对1 实时在线沟通 · 快速响应</div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Channel 2: Gmail -->
+          <div class="py-3">
+            <div class="p-2.5 rounded-xl bg-slate-50 hover:bg-red-50/80 border border-slate-200/80 hover:border-red-300 transition-all duration-150">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                </div>
+                <div class="flex-grow min-w-0">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-900">Gmail 官方商业邮箱</span>
+                    <span class="text-[10px] font-semibold text-red-600 bg-red-50 px-1.5 py-0.2 rounded">24H 必复</span>
+                  </div>
+                  <div class="text-xs font-mono font-bold text-slate-800 truncate mt-0.5" id="gmail-text">
+                    xintangtang888@gmail.com
+                  </div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">商业广告、节点入驻与详细报告提交</div>
+                </div>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
+                <a
+                  href="mailto:xintangtang888@gmail.com"
+                  class="flex-1 text-center py-1 px-2 text-[11px] font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors shadow-2xs"
+                >
+                  发送邮件
+                </a>
+                <button
+                  id="copy-gmail-btn"
+                  type="button"
+                  class="flex-1 text-center py-1 px-2 text-[11px] font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors"
+                >
+                  复制邮箱
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer link -->
+          <div class="pt-2.5 text-center">
+            <a href="/contact.html" class="text-[11px] font-semibold text-slate-500 hover:text-blue-600 transition-colors">
+              查看完整联系与服务商入驻政策 →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compare Tool Button -->
       <a
         href="/compare/"
-        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-xl shadow-sm hover:shadow-glow transition-all duration-200 active:scale-95"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-xl shadow-sm hover:shadow-glow transition-all duration-200 active:scale-95"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
@@ -78,7 +193,7 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-b border-slate-100 bg-white/95 px-4 pt-2 pb-4 space-y-1">
+  <div id="mobile-menu" class="hidden md:hidden border-b border-slate-100 bg-white/95 px-4 pt-2 pb-5 space-y-2">
     {navLinks.map((link) => (
       <a
         href={link.href}
@@ -87,7 +202,35 @@ const currentPath = Astro.url.pathname;
         {link.name}
       </a>
     ))}
-    <div class="pt-2">
+    
+    <!-- Mobile Contact Box -->
+    <div class="mt-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+      <div class="text-xs font-bold text-slate-900 flex items-center justify-between">
+        <span>📬 官方在线客服与联络</span>
+        <span class="text-[10px] text-emerald-600 font-semibold">● 实时响应</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <a
+          href="https://t.me/xintangtang"
+          target="_blank"
+          rel="noopener nofollow"
+          class="flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-bold text-white bg-sky-500 hover:bg-sky-600 rounded-lg transition-colors"
+        >
+          <span>Telegram</span>
+        </a>
+        <a
+          href="mailto:xintangtang888@gmail.com"
+          class="flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors"
+        >
+          <span>发送邮件</span>
+        </a>
+      </div>
+      <div class="text-[11px] text-slate-500 text-center font-mono pt-1">
+        Gmail: xintangtang888@gmail.com
+      </div>
+    </div>
+
+    <div class="pt-1">
       <a
         href="/compare/"
         class="block w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl"
@@ -98,12 +241,70 @@ const currentPath = Astro.url.pathname;
   </div>
 </header>
 
-<script>
+<script is:inline>
+  // Mobile menu toggle
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const menu = document.getElementById('mobile-menu');
   if (toggleBtn && menu) {
     toggleBtn.addEventListener('click', () => {
       menu.classList.toggle('hidden');
+    });
+  }
+
+  // Contact dropdown menu toggle
+  const contactBtn = document.getElementById('contact-menu-button');
+  const contactDropdown = document.getElementById('contact-dropdown-menu');
+  const contactArrow = document.getElementById('contact-arrow');
+  const wrapper = document.getElementById('contact-dropdown-wrapper');
+
+  if (contactBtn && contactDropdown) {
+    contactBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = contactDropdown.classList.contains('hidden');
+      if (isHidden) {
+        contactDropdown.classList.remove('hidden');
+        contactArrow?.classList.add('rotate-180');
+        contactBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        contactDropdown.classList.add('hidden');
+        contactArrow?.classList.remove('rotate-180');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (wrapper && !wrapper.contains(e.target)) {
+        contactDropdown.classList.add('hidden');
+        contactArrow?.classList.remove('rotate-180');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        contactDropdown.classList.add('hidden');
+        contactArrow?.classList.remove('rotate-180');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Copy Gmail handler
+  const copyBtn = document.getElementById('copy-gmail-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigator.clipboard.writeText('xintangtang888@gmail.com').then(() => {
+        const originalText = copyBtn.innerText;
+        copyBtn.innerText = '已复制！';
+        copyBtn.classList.add('text-emerald-600', 'border-emerald-300');
+        setTimeout(() => {
+          copyBtn.innerText = originalText;
+          copyBtn.classList.remove('text-emerald-600', 'border-emerald-300');
+        }, 2000);
+      });
     });
   }
 </script>
