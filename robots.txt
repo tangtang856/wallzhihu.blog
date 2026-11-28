@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+Sitemap: https://wallzhihu.blog/sitemap-index.xml
+Sitemap: https://wallzhihu.blog/sitemap.xml

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/deploy-local.cjs",
     "preview": "astro preview",
     "test": "node scripts/check-links.cjs && node scripts/audit-seo.cjs && node scripts/validate-content.cjs",
     "check:links": "node scripts/check-links.cjs",
