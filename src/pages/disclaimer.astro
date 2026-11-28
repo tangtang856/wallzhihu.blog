@@ -1,0 +1,28 @@
+---
+// src/pages/disclaimer.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '法律免责与合规声明 | WallZhihu';
+const description = 'WallZhihu 法律免责声明：明确网站定位、合规使用红线与第三方服务免责条款。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="prose prose-slate max-w-none">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-6">法律免责与合规声明</h1>
+      <p class="text-base text-slate-700 leading-relaxed">
+        请在访问和使用 WallZhihu（以下简称“本站”）所提供的任何内容之前，仔细阅读并充分理解本免责声明：
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">1. 网站性质声明</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        本站为纯粹的中文网络技术研究、公开网络协议科普与第三方资讯评测博客。本站自身不运营、不搭建、不销售任何形式的 VPN、代理节点、翻墙梯子或网络回国/出国软件，亦不提供任何非公开客户端下载镜像。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">2. 使用者合规自律</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        读者应严格遵守所在国家与地区的法律法规。本站所涉网络技术文章仅供合法跨境商务、正规学术研究、海外代码协同与前沿技术交流参考，严禁将相关网络知识用于任何危害网络安全、从事违法犯罪的行为。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

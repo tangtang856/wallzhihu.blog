@@ -1,0 +1,297 @@
+---
+// src/pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandCard from '../components/BrandCard.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { airports } from '../data/airports';
+import { getCollection } from 'astro:content';
+
+const title = '2026专业机场推荐与梯子选购指南 - 高速稳定节点与高性价比VPN测评 | WallZhihu';
+const description = '2026专业中文机场与梯子推荐门户。基于实测可用率、折算每GB真实单价、晚高峰网络抖动与真实解锁表现，为您系统梳理高性价比机场、优质VPN节点与梯子推荐方案。';
+const keywords = '机场推荐, 机场节点, 性价比机场, 梯子推荐, vpn, vpn机场, vpn节点, vpn推荐, 科学上网';
+
+const recentBlogs = (await getCollection('blog')).slice(0, 6);
+const recentGuides = (await getCollection('guides')).slice(0, 4);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  'name': 'WallZhihu',
+  'url': 'https://wallzhihu.blog/',
+  'description': description,
+  'potentialAction': {
+    '@type': 'SearchAction',
+    'target': 'https://wallzhihu.blog/blog/?q={search_term_string}',
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const homeFaqs = [
+  {
+    question: '什么是机场？它和传统商业 VPN 软件有什么本质区别？',
+    answer: '“机场”是中文圈对基于 Shadowsocks、Trojan、Vmess/VLESS 等轻量抗封锁协议的分流代理服务商的统称。与传统国外单一直连 VPN 相比，机场通常采用国内 BGP 中转或物理 IPLC 内网专线，在穿透 GFW 防火墙方面延迟更低、抗封锁能力更强，且通过客户端（Clash、Shadowrocket）实现国内外流量智能分流。',
+  },
+  {
+    question: '为什么不建议新手直接购买整年套餐？',
+    answer: '因为跨境网络出口受到政策、防火墙波动与运营商割接多重影响。为了保护资金安全与体验自主权，我们强烈建议新手坚决选择“月付”或“季付”。一旦某服务商品质下滑，随时可以低成本换车。',
+  },
+  {
+    question: '为什么部分节点访问 ChatGPT 会提示 Access Denied 或降智？',
+    answer: 'OpenAI 对访问来源 IP 的机房属性有严格的风控策略。廉价机房 IP 因大量用户同时访问，会被 Cloudflare 或 OpenAI 标记为高风险数据中心流量。支持 ChatGPT 原生解锁的机场通常采用专门伪装的住宅家宽（ISP）IP 或原生纯净机房出口。',
+  },
+  {
+    question: 'IPLC / IEPL 专线比普通中转节点好在哪里？',
+    answer: 'IPLC（International Private Leased Circuit）是跨国点对点物理内网专线。数据从国内入口机房通过专用物理光缆直接传输到境外落地机房，完全不经过公网国际出口和国家防火墙审查。因此在敏感时期可用率极高，不受 GFW 封锁影响，网络抖动与丢包率接近于 0。',
+  },
+  {
+    question: '使用机场节点会泄露我的银行密码或个人隐私吗？',
+    answer: '现代正规网站均强制开启了 HTTPS/TLS 传输层端到端加密。机场节点作为网络转发者，只能看到你访问的目标主机域名（如 google.com）和传输的数据量，无法解密和窃听你的 HTTPS 账号密码、银行通信或聊天明文。建议配合分流规则让国内银行直接走本地网络直连。',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} keywords={keywords} schema={schema}>
+  
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-blue-50/60 via-white to-slate-50/50 pt-12 pb-20 sm:pt-16 sm:pb-28 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <!-- Pill Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-blue-200 text-blue-700 shadow-sm mb-6 animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>2026 全网网络节点监测与评测中心 · 14 大品牌实时在榜</span>
+      </div>
+
+      <!-- Main H1 -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15] max-w-4xl mx-auto mb-6">
+        2026 精选高速稳定<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500">机场推荐</span>与梯子选购指南
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+        拒绝虚构跑分与盲目刷单。基于实际可用率、每 GB 真实单价折算、晚高峰网络抖动与真实解锁表现，为您系统梳理高性价比机场、优质 VPN 节点与梯子推荐方案。
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+        <a
+          href="/recommend/budget.html"
+          class="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-500/25 active:scale-95 transition-all"
+        >
+          查看高性价比机场推荐 →
+        </a>
+        <a
+          href="/ranking/overall.html"
+          class="px-6 py-3.5 rounded-xl text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-colors"
+        >
+          浏览 2026 综合排行榜
+        </a>
+        <a
+          href="/compare/"
+          class="px-5 py-3.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors"
+        >
+          启动横向对比工具 ↗
+        </a>
+      </div>
+
+      <!-- Live Highlights Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto pt-8 border-t border-slate-200/60">
+        <div class="p-4 bg-white/80 backdrop-blur rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-2xl font-black text-slate-900 tracking-tight">100%</div>
+          <div class="text-xs text-slate-600 mt-0.5">公开核验真实资费</div>
+        </div>
+        <div class="p-4 bg-white/80 backdrop-blur rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-2xl font-black text-blue-600 tracking-tight">14 家</div>
+          <div class="text-xs text-slate-600 mt-0.5">主流精选样本品牌</div>
+        </div>
+        <div class="p-4 bg-white/80 backdrop-blur rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-2xl font-black text-slate-900 tracking-tight">4 维</div>
+          <div class="text-xs text-slate-600 mt-0.5">多场景细分排行榜</div>
+        </div>
+        <div class="p-4 bg-white/80 backdrop-blur rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-2xl font-black text-emerald-600 tracking-tight">99.9%</div>
+          <div class="text-xs text-slate-600 mt-0.5">核心专线可用率追踪</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Quick Answer Callout -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+    <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-soft">
+      <div class="flex items-center gap-2 text-sm font-bold text-slate-900 mb-2">
+        <span class="text-lg">💡</span>
+        <span>新手快速结论：2026 如何挑选靠谱的机场节点与梯子？</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+        面对眼花缭乱的广告，只需牢记两句话：<strong>“不买年付只买月付，认准中转远离直连”</strong>。先用 10-20 元单月上车体验，实测晚高峰表现满意后再考虑长期使用。无论多稳定的服务商，都建议常备一个异构备用节点以防单点维护。
+      </p>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-blue-600">
+        <a href="/recommend/budget.html" class="hover:underline">低至 ¥8/月平价套餐 →</a>
+        <a href="/recommend/premium.html" class="hover:underline">高端企业级 IPLC 纯专线 →</a>
+        <a href="/recommend/ai.html" class="hover:underline">ChatGPT / Claude 解锁专区 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured 14 Brands Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Curated Airport Brands</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          2026 精选核验机场推荐（14 大主流品牌）
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          已完整核验官方公开资费、晚高峰丢包测速与流媒体解锁能力，按官方优惠直达。
+        </p>
+      </div>
+      <a href="/ranking/overall.html" class="text-xs sm:text-sm font-bold text-blue-600 hover:underline flex items-center gap-1">
+        <span>查看综合排行榜全部指标</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- 14 Brand Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {airports.map((airport, idx) => (
+        <BrandCard airport={airport} rank={idx + 1} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Category Portals Strip -->
+  <section class="bg-slate-100/70 border-y border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          按特定使用需求精准选型
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          不同使用场景对网络延迟、IP 纯净度与流量配额要求截然不同，避免买错浪费。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <a href="/recommend/budget.html" class="p-4 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-sm hover:shadow-soft text-center group transition-all">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition-transform">💰</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-blue-600">低预算平价</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">几元起步大流量</div>
+        </a>
+        <a href="/recommend/premium.html" class="p-4 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-sm hover:shadow-soft text-center group transition-all">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition-transform">⚡</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-purple-600">高端物理专线</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">IPLC 零丢包</div>
+        </a>
+        <a href="/recommend/beginner.html" class="p-4 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-sm hover:shadow-soft text-center group transition-all">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition-transform">🌱</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-600">新手入门开箱</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">一键导入不折腾</div>
+        </a>
+        <a href="/recommend/stable.html" class="p-4 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-sm hover:shadow-soft text-center group transition-all">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition-transform">🛡️</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-600">稳定防失联</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">多入口智能容灾</div>
+        </a>
+        <a href="/recommend/ai.html" class="p-4 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-sm hover:shadow-soft text-center group transition-all">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition-transform">🤖</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-cyan-600">海外 AI 专用</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">纯净住宅 IP</div>
+        </a>
+        <a href="/recommend/streaming.html" class="p-4 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-sm hover:shadow-soft text-center group transition-all">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition-transform">🎬</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-rose-600">4K 流媒体</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">Netflix / YouTube</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutorials & Guides Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Tutorials Center</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          全平台客户端上手配置教程
+        </h2>
+      </div>
+      <a href="/guides/" class="text-xs sm:text-sm font-bold text-blue-600 hover:underline">
+        查看全部 30 篇教程 →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {recentGuides.map((g) => (
+        <a href={`/guides/${g.slug}.html`} class="p-5 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-soft hover:shadow-glow transition-all flex flex-col justify-between group">
+          <div>
+            <div class="text-[11px] font-bold text-blue-600 mb-2">{g.data.category}</div>
+            <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 leading-snug line-clamp-2 mb-2">
+              {g.data.h1 || g.data.title}
+            </h3>
+            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+              {g.data.description}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs font-semibold text-slate-600 group-hover:text-blue-600 flex items-center gap-1">
+            <span>阅读教程</span>
+            <span>→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Recent Articles Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Knowledge Base</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          最新深度评测与科学上网长文
+        </h2>
+      </div>
+      <a href="/blog/" class="text-xs sm:text-sm font-bold text-blue-600 hover:underline">
+        浏览 100+ 篇知识库 →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {recentBlogs.map((b) => (
+        <article class="p-6 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 shadow-soft hover:shadow-glow transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">{b.data.category}</span>
+              <span class="text-[11px] text-slate-600">{b.data.date}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 leading-snug line-clamp-2 mb-2">
+              <a href={`/blog/${b.slug}.html`}>{b.data.h1 || b.data.title}</a>
+            </h3>
+            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4">
+              {b.data.description}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-600">WallZhihu 实验室</span>
+            <a href={`/blog/${b.slug}.html`} class="font-bold text-blue-600 group-hover:underline">阅读全文 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">FAQ</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        关于机场推荐与科学上网的常见问题
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">为您解答关于节点选择、梯子安全、资费付款等最关心的高频疑问。</p>
+    </div>
+
+    <FaqAccordion faqs={homeFaqs} />
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+// src/components/SpeedTestTable.astro
+import type { SpeedRecord } from '../data/airports';
+
+export interface Props {
+  data: SpeedRecord[];
+  title?: string;
+}
+
+const { data, title = '晚高峰 20:30 - 22:00 实测数据' } = Astro.props;
+---
+
+<div class="my-6 rounded-2xl border border-slate-200 overflow-hidden shadow-soft bg-white">
+  {title && (
+    <div class="bg-slate-50/80 px-5 py-3 border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-700">
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        {title}
+      </span>
+      <span class="text-slate-600">环境：家庭千兆电信宽带</span>
+    </div>
+  )}
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs border-collapse">
+      <thead>
+        <tr class="bg-slate-100/60 text-slate-600 uppercase text-[11px] font-semibold border-b border-slate-200">
+          <th class="py-3 px-4">测试节点</th>
+          <th class="py-3 px-4">Ping 延迟</th>
+          <th class="py-3 px-4">Jitter 抖动</th>
+          <th class="py-3 px-4">下行带宽</th>
+          <th class="py-3 px-4">上行带宽</th>
+          <th class="py-3 px-4">丢包率</th>
+          <th class="py-3 px-4">YouTube 4K 实测</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {data.map((row) => (
+          <tr class="hover:bg-blue-50/40 transition-colors">
+            <td class="py-3 px-4 font-bold text-slate-800">{row.node}</td>
+            <td class="py-3 px-4 font-bold text-blue-600">{row.ping}</td>
+            <td class="py-3 px-4 text-slate-600">{row.jitter}</td>
+            <td class="py-3 px-4 font-bold text-emerald-600">{row.download}</td>
+            <td class="py-3 px-4 text-slate-600">{row.upload}</td>
+            <td class="py-3 px-4 font-medium text-slate-700">{row.loss}</td>
+            <td class="py-3 px-4">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                {row.ytb4k}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

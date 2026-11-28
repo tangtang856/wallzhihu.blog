@@ -1,0 +1,38 @@
+---
+// src/pages/guides/[...slug].astro
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const title = `${entry.data.title} | WallZhihu`;
+const h1 = entry.data.h1 || entry.data.title;
+const desc = entry.data.description;
+const keywords = entry.data.keywords || '科学上网教程, clash教程, 小火箭教程, 梯子配置';
+const category = entry.data.category || '实战教程';
+const summary = entry.data.summary;
+const faqs = entry.data.faqs?.map(f => ({ question: f.q, answer: f.a })) || [];
+---
+
+<ArticleLayout
+  title={title}
+  h1={h1}
+  description={desc}
+  keywords={keywords}
+  category={category}
+  summary={summary}
+  faqs={faqs}
+  breadcrumbText="教程中心"
+  breadcrumbHref="/guides/"
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,38 @@
+---
+// src/pages/blog/[...slug].astro
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const blogs = await getCollection('blog');
+  return blogs.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const title = `${entry.data.title} | WallZhihu`;
+const h1 = entry.data.h1 || entry.data.title;
+const desc = entry.data.description;
+const keywords = entry.data.keywords || '机场推荐, 梯子推荐, 科学上网, vpn, 机场节点';
+const category = entry.data.category || '深度专栏';
+const summary = entry.data.summary;
+const faqs = entry.data.faqs?.map(f => ({ question: f.q, answer: f.a })) || [];
+---
+
+<ArticleLayout
+  title={title}
+  h1={h1}
+  description={desc}
+  keywords={keywords}
+  category={category}
+  summary={summary}
+  faqs={faqs}
+  breadcrumbText="博客专栏"
+  breadcrumbHref="/blog/"
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,87 @@
+---
+// src/pages/ranking/[slug].astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { airports } from '../../data/airports';
+
+export async function getStaticPaths() {
+  return [
+    {
+      params: { slug: 'overall' },
+      props: {
+        type: 'overall',
+        title: '2026 全网优质机场节点综合实力排行榜 | WallZhihu',
+        h1: '2026 全网优质机场节点综合实力排行榜',
+        description: '基于全网实测数据与公开核验指标，综合线路架构、晚高峰丢包率、流媒体与AI解锁率评选出的 2026 机场综合实力排行榜。',
+        airportsList: airports,
+      },
+    },
+    {
+      params: { slug: 'value' },
+      props: {
+        type: 'value',
+        title: '2026 真实每GB单价性价比机场排行榜 | WallZhihu',
+        h1: '2026 真实每GB单价性价比机场排行榜',
+        description: '拒绝虚假高倍率陷阱！严格根据套餐价格与每月可用实际流量（1.0x 基准）换算真实每 GB 单价，由低到高客观排序。',
+        airportsList: [...airports].sort((a, b) => parseFloat(a.costPerGb.replace('¥', '')) - parseFloat(b.costPerGb.replace('¥', ''))),
+      },
+    },
+    {
+      params: { slug: 'budget' },
+      props: {
+        type: 'budget',
+        title: '2026 10元以内平民低预算机场排行榜 | WallZhihu',
+        h1: '2026 10元以内平民低预算机场排行榜',
+        description: '专为学生党、轻度用户与寻找备用节点人群打造。月付低至几元至十几元的高性价比平价机场精选天梯榜。',
+        airportsList: airports.filter(a => a.priceNum <= 10).concat(airports.filter(a => a.priceNum > 10 && a.priceNum <= 20)),
+      },
+    },
+    {
+      params: { slug: 'stable' },
+      props: {
+        type: 'stable',
+        title: '2026 晚高峰零丢包抗封锁稳定性机场排行榜 | WallZhihu',
+        h1: '2026 晚高峰零丢包抗封锁稳定性机场排行榜',
+        description: '基于持续长周期 Ping 监控与晚高峰丢包测速，精选物理 IPLC / IEPL 专线及高可用 BGP 中转架构的顶级稳定机场梯子。',
+        airportsList: airports.filter(a => a.line.includes('专线')),
+      },
+    },
+  ];
+}
+
+const { title, h1, description, airportsList, type } = Astro.props;
+const keywords = '机场排行, 机场推荐, 性价比机场, 梯子排行榜, vpn推荐, 科学上网';
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    
+    <div class="max-w-3xl mb-10">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-3">
+        <span>Ranking Matrix</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+        {h1}
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        {description}
+      </p>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap items-center gap-2 mt-6">
+        <a href="/ranking/overall.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'overall' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>综合实力榜</a>
+        <a href="/ranking/value.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'value' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>性价比单价榜</a>
+        <a href="/ranking/budget.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'budget' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>10元内低预算榜</a>
+        <a href="/ranking/stable.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'stable' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>晚高峰稳定专线榜</a>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {airportsList.map((airport, idx) => (
+        <BrandCard airport={airport} rank={idx + 1} />
+      ))}
+    </div>
+
+  </div>
+</BaseLayout>

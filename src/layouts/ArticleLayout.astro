@@ -1,0 +1,112 @@
+---
+// src/layouts/ArticleLayout.astro
+import BaseLayout from './BaseLayout.astro';
+import FaqAccordion, { type FAQItem } from '../components/FaqAccordion.astro';
+
+export interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  keywords?: string;
+  category: string;
+  date?: string;
+  readTime?: string;
+  summary?: string;
+  faqs?: FAQItem[];
+  breadcrumbText?: string;
+  breadcrumbHref?: string;
+}
+
+const {
+  title,
+  h1,
+  description,
+  keywords,
+  category,
+  date = '2026-11-28',
+  readTime = '6 分钟',
+  summary,
+  faqs = [],
+  breadcrumbText = '专栏文章',
+  breadcrumbHref = '/blog/',
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} keywords={keywords} type="article">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs text-slate-600 mb-6 font-medium">
+      <a href="/" class="hover:text-blue-600 transition-colors">首页</a>
+      <span class="text-slate-300">/</span>
+      <a href={breadcrumbHref} class="hover:text-blue-600 transition-colors">{breadcrumbText}</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-600 truncate max-w-xs sm:max-w-md">{h1}</span>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="mb-8 pb-8 border-b border-slate-200">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-4">
+        <span>{category}</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        {h1}
+      </h1>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+        <span>作者：WallZhihu 独立评测编辑部</span>
+        <span>•</span>
+        <span>发布日期：{date}</span>
+        <span>•</span>
+        <span>阅读时长：约 {readTime}</span>
+      </div>
+    </header>
+
+    <!-- Quick summary callout -->
+    {summary && (
+      <div class="mb-8 p-5 bg-gradient-to-r from-blue-50/80 to-indigo-50/50 rounded-2xl border border-blue-100/80 shadow-sm">
+        <div class="flex items-center gap-2 text-blue-900 font-bold text-sm mb-1.5">
+          <span class="text-base">💡</span>
+          <span>核心速览与快速答案</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed m-0">
+          {summary}
+        </p>
+      </div>
+    )}
+
+    <!-- Main Prose Content -->
+    <article class="prose prose-slate max-w-none text-slate-700 leading-relaxed
+      prose-headings:text-slate-900 prose-headings:font-bold prose-headings:tracking-tight
+      prose-h2:text-xl sm:prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-slate-100
+      prose-h3:text-lg sm:prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-3
+      prose-p:my-3 prose-p:text-sm sm:prose-p:text-base prose-p:leading-relaxed
+      prose-ul:my-4 prose-ul:text-sm sm:prose-ul:text-base prose-li:my-1.5
+      prose-a:text-blue-600 prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
+      prose-strong:text-slate-900
+      prose-code:text-blue-700 prose-code:bg-blue-50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs">
+      <slot />
+    </article>
+
+    <!-- FAQ Section -->
+    {faqs && faqs.length > 0 && (
+      <section class="mt-12 pt-8 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
+          常见问题解答 (FAQ)
+        </h2>
+        <FaqAccordion faqs={faqs} />
+      </section>
+    )}
+
+    <!-- Bottom Navigation / Links -->
+    <div class="mt-12 p-6 bg-slate-50 rounded-2xl border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-2">
+      <div class="font-bold text-slate-800">下一步推荐与相关工具：</div>
+      <ul class="space-y-1.5 list-disc list-inside">
+        <li>挑选高性价比平价套餐：<a href="/recommend/budget.html" class="text-blue-600 hover:underline">《2026 高性价比机场推荐》</a></li>
+        <li>查看 14 大主流品牌天梯榜单：<a href="/ranking/overall.html" class="text-blue-600 hover:underline">《全网机场节点综合实力排行榜》</a></li>
+        <li>多品牌实时参数对比：<a href="/compare/" class="text-blue-600 hover:underline">《机场多维横向参数对比工具》</a></li>
+        <li>零基础客户端上手：<a href="/guides/windows.html" class="text-blue-600 hover:underline">Windows 配置教程</a> · <a href="/guides/ios.html" class="text-blue-600 hover:underline">iOS 小火箭配置教程</a></li>
+      </ul>
+    </div>
+
+  </div>
+</BaseLayout>

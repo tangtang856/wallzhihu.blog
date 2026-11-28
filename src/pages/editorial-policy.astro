@@ -1,0 +1,33 @@
+---
+// src/pages/editorial-policy.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '独立编辑政策与评测标准 | WallZhihu';
+const description = 'WallZhihu 独立编辑政策：详述评分计算维度、真实单价折算标准与商业合作中立性保障。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="prose prose-slate max-w-none">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-6">独立编辑政策与评测标准</h1>
+      <p class="text-base text-slate-700 leading-relaxed">
+        为确保读者能够获得最真实、最可靠的选购参考，WallZhihu 评测编辑部坚决执行以下五大独立性编辑标准：
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">一、数据公开可核验</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        所有上榜品牌的起步资费与套餐流量均标明核验日期，并以官方公开购买页面为准。未公开或临时变动数据统一标记为“尚未核实”，绝不凭空臆造。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">二、真实每 GB 单价计算准则</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        真实单价 = 套餐基准价格 / 核心日常 1.0x 节点可用月流量。针对虚标大流量但常用节点为 3x-5x 倍率的商家进行标注提示，确保单价排行榜具有权威对比价值。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">三、晚高峰测速客观性</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        单次极限测速图只代表瞬时带宽。我们的评测重度参考晚高峰 20:00-22:30 的持续延迟抖动（Jitter）与实际丢包率（Packet Loss），以此作为综合评分的核心权重。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

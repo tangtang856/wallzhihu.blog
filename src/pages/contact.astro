@@ -1,0 +1,31 @@
+---
+// src/pages/contact.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '联系我们与数据纠错 | WallZhihu';
+const description = '联系 WallZhihu 评测团队进行数据纠错、线路测试反馈或技术交流。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="prose prose-slate max-w-none">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-6">联系我们与数据纠错</h1>
+      <p class="text-base text-slate-700 leading-relaxed">
+        如果您发现本站收录的机场价格、套餐配额或优惠码与服务商官方最新信息有出入，欢迎向我们的评测实验室提交勘误反馈。
+      </p>
+
+      <div class="my-8 p-6 bg-white rounded-2xl border border-slate-200 shadow-soft">
+        <h3 class="text-lg font-bold text-slate-900 mb-2">官方联络邮箱</h3>
+        <p class="text-sm text-slate-600 mb-4">我们将于 1-2 个工作日内对反馈的数据进行再次核验与更新：</p>
+        <code class="px-3 py-1.5 bg-blue-50 text-blue-700 font-mono text-sm font-bold rounded-lg border border-blue-100">
+          editorial@wallzhihu.blog
+        </code>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">服务商入库与核验申请</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        我们欢迎具备正规 IPLC / IEPL 专线或优质 BGP 中转架构、运营满 6 个月以上且具备透明工单系统的优质服务商申请入库。入库需接受为期 14 天的晚高峰丢包与连通性独立自动化监控。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

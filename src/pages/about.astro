@@ -1,0 +1,31 @@
+---
+// src/pages/about.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '关于我们 - 独立第三方科学上网评测中心 | WallZhihu';
+const description = '了解 WallZhihu 评测实验室的创立初衷、核心评测维度与编辑原则。我们致力于为中文用户提供真实透明的机场推荐与 VPN 梯子选购指南。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="prose prose-slate max-w-none">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-6">关于 WallZhihu 评测中心</h1>
+      
+      <p class="text-base text-slate-700 leading-relaxed">
+        WallZhihu 创立于 2026 年，是一家专注于中文出海网络、跨境商务通信、海外学术科研及高可用代理节点评测的独立第三方资讯平台。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">我们的使命与核心原则</h2>
+      <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+        <li><strong>坚持数据公开核验：</strong>拒绝虚构测速跑分，所有上榜品牌的起步资费、流量配额、折算单价与优惠码均经过官方最新核验。</li>
+        <li><strong>追踪晚高峰真实性能：</strong>在公网骨干网拥堵时段对核心香港、日本、新加坡专线节点进行长周期网络抖动（Jitter）与丢包率追踪。</li>
+        <li><strong>恪守中立与客观：</strong>如实披露服务商的优势与潜在注意事项，为用户提供科学的月付避坑消费建议。</li>
+      </ul>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">合规说明</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        本站仅提供网络技术知识科普、公开网络性能测评与信息聚合索引，不自建、不销售任何 VPN 或翻墙代理服务。请广大用户遵守当地法律法规，仅将网络工具用于跨境商务、正规学术研究与文明出海交流。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

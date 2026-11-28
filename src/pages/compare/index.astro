@@ -1,0 +1,159 @@
+---
+// src/pages/compare/index.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { airports } from '../../data/airports';
+
+const title = '2026 机场多维横向参数对比工具 | WallZhihu';
+const description = '在线选择 2-4 家主流机场品牌，横向对比套餐价格、月流量、每GB单价、专线线路架构、晚高峰丢包率与AI流媒体解锁能力。';
+const keywords = '机场对比, 梯子对比, 科学上网参数对比, 机场横向评测';
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    
+    <div class="max-w-3xl mb-8">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-3">
+        <span>Interactive Compare Tool</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+        机场多维横向参数对比工具
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        可勾选 2 到 4 家品牌进行多维参数并排比对。所有数据均来自统一结构化数据库，公开透明。
+      </p>
+    </div>
+
+    <!-- Interactive Selectors -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-soft mb-8">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">点击勾选对比品牌（建议选择 2-4 家）：</div>
+      <div class="flex flex-wrap gap-2.5" id="brand-selector">
+        {airports.map((a, i) => (
+          <button
+            type="button"
+            data-id={a.id}
+            class={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+              i < 3
+                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400'
+            }`}
+          >
+            {a.shortName}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-soft bg-white">
+      <table class="w-full text-left text-xs sm:text-sm" id="compare-table">
+        <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs">
+          <tr id="table-head-row">
+            <th class="py-4 px-4 w-36 bg-slate-100/70 font-bold text-slate-700">对比维度</th>
+            <!-- Dynamic columns inserted by JS -->
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100" id="table-body">
+          <!-- Dynamic rows inserted by JS -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<script define:vars={{ airports }}>
+  const state = {
+    selectedIds: [airports[0].id, airports[1].id, airports[2].id]
+  };
+
+  const selectorContainer = document.getElementById('brand-selector');
+  const headRow = document.getElementById('table-head-row');
+  const tbody = document.getElementById('table-body');
+
+  function render() {
+    // 1. Update button styles
+    selectorContainer.querySelectorAll('button').forEach(btn => {
+      const id = btn.getAttribute('data-id');
+      if (state.selectedIds.includes(id)) {
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400';
+      }
+    });
+
+    const selectedAirports = airports.filter(a => state.selectedIds.includes(a.id));
+
+    // 2. Render head
+    headRow.innerHTML = '<th class="py-4 px-4 w-36 bg-slate-100/70 font-bold text-slate-700">对比维度</th>';
+    selectedAirports.forEach(a => {
+      const th = document.createElement('th');
+      th.className = 'py-4 px-4 font-extrabold text-slate-900 text-sm';
+      th.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span>${a.name}</span>
+          <button data-remove="${a.id}" class="text-slate-600 hover:text-red-500 text-xs ml-2">✕</button>
+        </div>
+      `;
+      headRow.appendChild(th);
+    });
+
+    // 3. Render body rows
+    const dimensions = [
+      { key: 'price', label: '起步资费', fn: function(a) { return '<strong class="text-blue-600 text-base font-extrabold">' + a.price + '</strong>'; } },
+      { key: 'data', label: '月度流量', fn: function(a) { return '<strong>' + a.data + '</strong>'; } },
+      { key: 'costPerGb', label: '每GB单价', fn: function(a) { return '<strong class="text-emerald-600">' + a.costPerGb + ' / GB</strong>'; } },
+      { key: 'line', label: '线路网络架构', fn: function(a) { return '<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-semibold">' + a.line + '</span>'; } },
+      { key: 'deviceLimit', label: '设备并发限制', fn: function(a) { return a.deviceLimit; } },
+      { key: 'coupon', label: '优惠码', fn: function(a) { return '<code class="font-mono font-bold text-blue-600 bg-blue-50 px-1 py-0.5 rounded">' + a.coupon + '</code>'; } },
+      { key: 'rating', label: '综合评分', fn: function(a) { return '<span class="text-amber-500 font-bold">★ ' + a.rating + ' 分</span>'; } },
+      { key: 'regions', label: '核心节点覆盖', fn: function(a) { return a.regions.join(' · '); } },
+      { key: 'protocols', label: '兼容协议', fn: function(a) { return a.protocols.join('、'); } },
+      { key: 'affUrl', label: '直达选购', fn: function(a) { return '<a href="' + a.affUrl + '" target="_blank" rel="nofollow noopener" class="inline-block px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700">直达官网 ↗</a>'; } },
+    ];
+
+    tbody.innerHTML = '';
+    dimensions.forEach(dim => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-slate-50/60 transition-colors';
+      tr.innerHTML = `<td class="py-3 px-4 font-bold text-slate-700 bg-slate-50/40">${dim.label}</td>`;
+      selectedAirports.forEach(a => {
+        const td = document.createElement('td');
+        td.className = 'py-3 px-4 text-slate-700';
+        td.innerHTML = dim.fn(a);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  selectorContainer.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const id = btn.getAttribute('data-id');
+    if (state.selectedIds.includes(id)) {
+      if (state.selectedIds.length > 1) {
+        state.selectedIds = state.selectedIds.filter(x => x !== id);
+      }
+    } else {
+      if (state.selectedIds.length < 4) {
+        state.selectedIds.push(id);
+      } else {
+        state.selectedIds.shift();
+        state.selectedIds.push(id);
+      }
+    }
+    render();
+  });
+
+  headRow.addEventListener('click', (e) => {
+    const rmBtn = e.target.closest('button[data-remove]');
+    if (!rmBtn) return;
+    const id = rmBtn.getAttribute('data-remove');
+    if (state.selectedIds.length > 1) {
+      state.selectedIds = state.selectedIds.filter(x => x !== id);
+      render();
+    }
+  });
+
+  render();
+</script>

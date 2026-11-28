@@ -1,0 +1,29 @@
+---
+// src/components/FaqAccordion.astro
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  faqs: FAQItem[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<div class="my-6 space-y-3">
+  {faqs.map((faq, idx) => (
+    <details class="group bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-sm hover:border-blue-300 transition-colors">
+      <summary class="flex items-center justify-between px-5 py-4 cursor-pointer text-sm font-bold text-slate-800 select-none group-open:bg-blue-50/50 group-open:text-blue-700 transition-colors">
+        <span>{idx + 1}. {faq.question}</span>
+        <span class="ml-4 flex-shrink-0 w-5 h-5 rounded-full bg-slate-100 group-open:bg-blue-100 flex items-center justify-center text-xs text-slate-500 group-open:text-blue-600 group-open:rotate-180 transition-transform duration-200">
+          ▼
+        </span>
+      </summary>
+      <div class="px-5 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
+        {faq.answer}
+      </div>
+    </details>
+  ))}
+</div>

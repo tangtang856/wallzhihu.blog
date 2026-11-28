@@ -1,0 +1,64 @@
+---
+// src/pages/blog/index.astro
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const blogs = await getCollection('blog');
+
+const title = '机场推荐、梯子测评与科学上网博客文章库 | WallZhihu';
+const description = '2026科学上网知识库与博客文章大全。收录超过100篇关于高性价比机场推荐、IPLC专线深度评测、协议原理解析、流媒体解锁避坑与网络故障排查的专业长文。';
+const keywords = '机场推荐, 梯子推荐, 性价比机场, 翻墙教程, 科学上网博客, 机场节点评测, vpn推荐';
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    
+    <!-- Hero / Section Header -->
+    <div class="max-w-3xl mb-12">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-3">
+        <span>Knowledge & Review Articles</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        科学上网深度评测与知识库
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        系统收录共 <strong>{blogs.length}</strong> 篇原创长文，覆盖高性价比机场推荐、IPLC 物理专线架构、流媒体与 ChatGPT 纯净节点解锁避坑、客户端智能分流进阶等全方位干货。
+      </p>
+    </div>
+
+    <!-- Article Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {blogs.map((b) => (
+        <article class="bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 p-6 shadow-soft hover:shadow-glow transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
+                {b.data.category}
+              </span>
+              <span class="text-[11px] text-slate-600 font-medium">
+                {b.data.date}
+              </span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-2.5">
+              <a href={`/blog/${b.slug}.html`} class="hover:underline">
+                {b.data.h1 || b.data.title}
+              </a>
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
+              {b.data.description}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-medium">WallZhihu 实验室</span>
+            <a href={`/blog/${b.slug}.html`} class="font-bold text-blue-600 group-hover:text-blue-700 flex items-center gap-0.5">
+              <span>阅读全文</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</BaseLayout>

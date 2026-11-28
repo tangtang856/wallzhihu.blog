@@ -1,0 +1,28 @@
+---
+// src/pages/privacy-policy.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '隐私权保护政策 | WallZhihu';
+const description = 'WallZhihu 隐私政策：关于读者访问数据保护、Cookie使用与第三方链接隐私边界说明。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="prose prose-slate max-w-none">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-6">隐私权保护政策</h1>
+      <p class="text-base text-slate-700 leading-relaxed">
+        WallZhihu（以下简称“本站”）高度重视读者的个人信息安全与隐私权。本政策旨在说明我们在您浏览本站时如何处理非敏感的访问数据：
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">1. 数据的收集与日志</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        本站作为纯静态内容站点，不提供用户账户注册与登录功能，亦不主动收集用户的真实姓名、身份证号码、手机号或支付凭单等任何个人隐私信息。Web 服务器可能会记录标准匿名日志（访问时间、IP地址、浏览器类型），仅用于网络安全防护与流量统计。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-4">2. 第三方外链说明</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        本站包含指向第三方服务商官网的外部超链接。当您点击外链离开本站后，第三方网站的隐私政策与服务条款将适用于您在该网站上的行为，建议您在向任何第三方提交个人信息前仔细阅读其隐私政策。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

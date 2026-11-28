@@ -1,0 +1,64 @@
+---
+// src/pages/guides/index.astro
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guides = await getCollection('guides');
+
+const title = '科学上网客户端使用教程与配置指南中心 | WallZhihu';
+const description = '2026最全科学上网使用教程中心。收录Windows、Mac、iOS小火箭、Android、软路由、Apple TV等30篇全平台客户端配置、AI流媒体解锁与游戏加速深度实战教程。';
+const keywords = '科学上网教程, clash教程, 小火箭教程, v2rayn教程, 梯子配置, 软路由翻墙, 机场教程';
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    
+    <!-- Hero / Section Header -->
+    <div class="max-w-3xl mb-12">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-3">
+        <span>Guides & Tutorials Hub</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        全平台科学上网使用教程中心
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        系统收录共 <strong>{guides.length}</strong> 篇实战指南，覆盖 Windows、Mac、iOS 小火箭、Android、软路由、Apple TV、ChatGPT 专线解锁与游戏加速，为您系统梳理从零到精通的保姆级上手流程。
+      </p>
+    </div>
+
+    <!-- Guide Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {guides.map((g) => (
+        <article class="bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 p-6 shadow-soft hover:shadow-glow transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
+                {g.data.category}
+              </span>
+              <span class="text-[11px] text-slate-600 font-medium">
+                {g.data.date}
+              </span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-2.5">
+              <a href={`/guides/${g.slug}.html`} class="hover:underline">
+                {g.data.h1 || g.data.title}
+              </a>
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
+              {g.data.description}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-medium">实战上手</span>
+            <a href={`/guides/${g.slug}.html`} class="font-bold text-blue-600 group-hover:text-blue-700 flex items-center gap-0.5">
+              <span>阅读完整教程</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</BaseLayout>

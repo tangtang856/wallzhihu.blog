@@ -1,0 +1,100 @@
+---
+// src/components/BrandCard.astro
+import type { Airport } from '../data/airports';
+
+export interface Props {
+  airport: Airport;
+  rank?: number;
+}
+
+const { airport, rank } = Astro.props;
+---
+
+<div class="relative bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 p-6 shadow-soft hover:shadow-glow transition-all duration-300 flex flex-col justify-between group">
+  
+  {rank && (
+    <div class="absolute -top-3.5 left-5 px-3 py-0.5 rounded-full text-xs font-black tracking-wide text-white bg-gradient-to-r from-blue-600 to-indigo-600 shadow-sm flex items-center gap-1">
+      <span>TOP {rank}</span>
+    </div>
+  )}
+
+  <div>
+    <!-- Header: Name & Rating -->
+    <div class="flex items-start justify-between gap-3 mb-3">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+          <a href={`/review/${airport.slug}.html`}>{airport.name}</a>
+        </h3>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+            {airport.line}
+          </span>
+          <span class="text-xs font-semibold text-amber-500 flex items-center gap-0.5">
+            ★ {airport.rating} 分
+          </span>
+        </div>
+      </div>
+
+      <!-- Price callout -->
+      <div class="text-right flex-shrink-0">
+        <div class="text-lg font-extrabold text-blue-600 tracking-tight leading-tight">
+          {airport.price}
+        </div>
+        <div class="text-[11px] text-slate-400 font-medium">
+          {airport.data}
+        </div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 mb-4">
+      {airport.description}
+    </p>
+
+    <!-- Key Metrics Badge Grid -->
+    <div class="grid grid-cols-2 gap-2 py-2.5 px-3 bg-slate-50/80 rounded-xl mb-4 text-[11px] border border-slate-100">
+      <div>
+        <span class="text-slate-400">折算单价：</span>
+        <span class="font-bold text-emerald-600">{airport.costPerGb}/GB</span>
+      </div>
+      <div>
+        <span class="text-slate-400">设备并发：</span>
+        <span class="font-semibold text-slate-700">{airport.deviceLimit}</span>
+      </div>
+      <div>
+        <span class="text-slate-400">核心节点：</span>
+        <span class="font-semibold text-slate-700">{airport.regions.slice(0, 3).join(' · ')}</span>
+      </div>
+      <div>
+        <span class="text-slate-400">解锁支持：</span>
+        <span class="font-semibold text-slate-700">ChatGPT · 4K</span>
+      </div>
+    </div>
+
+    <!-- Coupon Badge -->
+    {airport.coupon && airport.coupon !== '无（直通优惠价）' && airport.coupon !== '无（官网直达）' && airport.coupon !== '无（官方直通）' && airport.coupon !== '无（超低底价）' && airport.coupon !== '无（官方特惠）' && airport.coupon !== '无（品质特供）' && airport.coupon !== '无（特惠直达）' && (
+      <div class="flex items-center gap-1.5 text-xs text-slate-700 mb-4 bg-amber-50/80 border border-amber-200/70 px-3 py-1.5 rounded-lg">
+        <span class="text-amber-600 font-bold">券</span>
+        <span>专属优惠码：<code class="font-mono font-bold text-blue-700 bg-white px-1.5 py-0.5 rounded border border-amber-200">{airport.coupon}</code></span>
+      </div>
+    )}
+  </div>
+
+  <!-- Actions -->
+  <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+    <a
+      href={`/review/${airport.slug}.html`}
+      class="flex-1 text-center py-2 px-3 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
+    >
+      评测与测速报告
+    </a>
+    <a
+      href={airport.affUrl}
+      target="_blank"
+      rel="nofollow noopener"
+      class="flex-1 text-center py-2 px-3 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-98 flex items-center justify-center gap-1"
+    >
+      <span>直达官网 ↗</span>
+    </a>
+  </div>
+</div>
