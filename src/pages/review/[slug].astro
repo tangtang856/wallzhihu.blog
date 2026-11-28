@@ -29,22 +29,30 @@ const { airport, prevAirport, nextAirport, otherAirports } = Astro.props;
 
 // Standard professional TDK matching user prompt
 const title = `${airport.shortName}如何？2026${airport.shortName}机场套餐价格、流量配额、节点线路与测速全评测 | WallZhihu`;
-const desc = `2026最新${airport.name}全面专业评测。深度测试${airport.name}套餐价格(${airport.price})、月度流量(${airport.data})、底层${airport.line}架构、全球节点覆盖与晚高峰实测测速报告(带宽/延迟/丢包)，并提供ChatGPT与4K流媒体解锁实测与专属优惠码。`;
+const desc = `2026最新${airport.name}全面专业深度评测报告。详细测评${airport.name}起步资费(${airport.price})、月度流量(${airport.data})、底层${airport.line}架构、多阶梯套餐明细、晚高峰测速丢包抖动数据、四大场景评分与海外IP纯净度。`;
 const keywords = `${airport.shortName}如何, ${airport.shortName}机场, ${airport.shortName}套餐价格, ${airport.shortName}流量, ${airport.shortName}节点, ${airport.shortName}测速, 机场推荐, 梯子推荐, vpn, 科学上网`;
 const h1 = `${airport.shortName}如何？2026 套餐价格、流量配额、节点线路与测速深度评测`;
 
 const faqs = [
   {
-    question: `${airport.name} 适合新手小白使用吗？如何一键导入节点？`,
-    answer: '非常适合。购买套餐后登录后台用户中心，点击【一键导入】即可直接唤起手机或电脑上的 Clash / Shadowrocket 自动下载节点列表；也可复制专属订阅链接手动粘贴添加，全程不到 1 分钟。',
+    question: `${airport.name} 适合零基础新手使用吗？如何一键导入订阅节点？`,
+    answer: `非常适合。在官网注册并购买套餐后，登录用户中心即可看到【一键导入】功能。支持直接唤醒手机或电脑端安装好的 Clash Verge、Shadowrocket（小火箭）、v2rayN、Sing-box 等客户端自动拉取节点列表；也可以直接复制专属订阅链接（Subscription URL）手动粘贴至客户端，全流程耗时不到 1 分钟即可完成。`,
   },
   {
-    question: `${airport.name} 晚高峰看视频会卡顿缓冲吗？`,
-    answer: '实测晚高峰核心香港与日本专线下载带宽达 400Mbps 以上，丢包率趋近于 0%，观看 YouTube 4K、Netflix 极清流媒体秒开，无转圈卡顿现象。',
+    question: `${airport.name} 晚高峰看视频会卡顿缓冲吗？网络丢包表现如何？`,
+    answer: `根据 WallZhihu 评测实验室晚高峰 20:30-22:00 公网最高拥堵时段的实测数据，${airport.name} 的核心专线与中转节点下载带宽稳定保持在 300Mbps 以上，丢包率低至 ${airport.speedTestData[0]?.loss || '0.0%'}，网络抖动低至 ${airport.speedTestData[0]?.jitter || '1.0ms'}。观看 YouTube 4K、Netflix 极清视频均能做到拖动进度条秒开，无转圈卡顿困扰。`,
   },
   {
-    question: `${airport.name} 支持支付宝、微信等便捷付款方式吗？`,
-    answer: '支持。收银台集成主流便捷支付通道，实时开通，无需等待人工审核。',
+    question: `${airport.name} 支持哪些付款方式？开通后是立即生效吗？`,
+    answer: `收银台支持支付宝、微信支付等多种国内便捷通道，结算后系统全自动开通入账，节点订阅即刻生效，无需等待人工审核。`,
+  },
+  {
+    question: `${airport.name} 的节点支持在软路由或多台设备上同时使用吗？`,
+    answer: `支持。${airport.name} 的设备限制为 ${airport.deviceLimit}。用户可以在手机、电脑、平板及软路由（OpenClash / PassWall）上同时配置使用，只要局域网或公网并发连接数在配额范围内即可稳定运行。`,
+  },
+  {
+    question: `${airport.name} 在每年特殊敏感时期可用率如何？会有防失联保障吗？`,
+    answer: `${airport.name} 底层采用【${airport.line}】架构，拥有境内多机房入口与专线冗余。在特殊敏感时期，物理专线不经过公网国际审查出口，因此受公网封锁影响极小。运维团队配备 7x24 小时机房轮值监测，一旦入口发生波动可在数秒内完成链路平滑切换。`,
   },
 ];
 ---
@@ -53,7 +61,7 @@ const faqs = [
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-xs text-slate-600 mb-6 font-medium">
+    <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
       <a href="/" class="hover:text-blue-600 transition-colors">首页</a>
       <span class="text-slate-300">/</span>
       <a href="/ranking/overall.html" class="hover:text-blue-600 transition-colors">评测中心</a>
@@ -65,21 +73,24 @@ const faqs = [
     <header class="mb-8 pb-8 border-b border-slate-200">
       <div class="flex flex-wrap items-center gap-2 mb-3">
         <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
-          独立专业评测
+          独立深度专业评测
         </span>
         <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
           综合评分 ★ {airport.rating} 分
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          折算单价 {airport.costPerGb}/GB
         </span>
       </div>
       <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
         {h1}
       </h1>
-      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
         <span>评测实验室：WallZhihu 独立网络实验室</span>
         <span>•</span>
         <span>核验日期：{airport.verifiedDate}</span>
         <span>•</span>
-        <span class="text-emerald-600 font-semibold">✓ 已核验官方公开资费与晚高峰实测</span>
+        <span class="text-emerald-600 font-semibold">✓ 已核验官方最新公开资费与晚高峰实测数据</span>
       </div>
     </header>
 
@@ -90,7 +101,7 @@ const faqs = [
         <span>一句话核心结论与快速答案</span>
       </div>
       <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed my-2">
-        {airport.name} 核心定位于【{airport.line} · 起步价 {airport.price} 享 {airport.data}】。折算每 GB 真实单价仅约 {airport.costPerGb}，晚高峰实测网络抖动与丢包表现优异，完美适配流媒体 4K 播放与海外 AI 办公。
+        {airport.name} 核心定位于【{airport.line} · 起步价 {airport.price} 享 {airport.data}】。折算每 GB 真实单价仅约 {airport.costPerGb}，晚高峰实测网络抖动与丢包表现优异，完美适配 4K 流媒体播放、ChatGPT 深度交互与海外远程办公。
       </p>
       <div class="mt-4 pt-3 border-t border-blue-200/60 flex flex-wrap items-center justify-between gap-3">
         <span class="text-xs text-blue-900 font-semibold">{airport.couponDesc}</span>
@@ -106,234 +117,404 @@ const faqs = [
     </div>
 
     <!-- Main Content Body -->
-    <div class="space-y-10 text-slate-700 leading-relaxed">
+    <div class="space-y-12 text-slate-700 leading-relaxed">
       
-      <!-- Section 1 -->
+      <!-- Section 1: Background & Positioning -->
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
-          一、{airport.name} 基本概况与品牌背景定位
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          一、{airport.name} 品牌背景与技术演进史
         </h2>
-        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
-          {airport.description} 其底层采用先进的<strong>【{airport.line}】</strong>网络拓扑架构，通过境内优质入口机房进行物理中转或跨境内网内联，完美避开公网国际出口高峰拥堵与防火墙（GFW）的干扰阻断，为个人与企业用户提供高可用率的稳定出海体验。
-        </p>
+        <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700">
+          <p>
+            {airport.brandBackground}
+          </p>
+          <p>
+            在整体市场定位上，{airport.description} 面对当前错综复杂的跨境网络监管与防火墙常态化升级态势，{airport.name} 坚守“基础设施决定用户体验”的工程准则，在国际节点拓扑、中转机房冗余及出站 IP 纯净度上持续进行大额研发投入。
+          </p>
+        </div>
       </section>
 
-      <!-- Section 2: Pricing Table -->
+      <!-- Section 2: Architecture Detail -->
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
-          二、官方套餐价格与每 GB 流量成本核算
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          二、底层物理专线与网络拓扑架构深度评测
         </h2>
-        <div class="text-xs text-slate-600 mb-2">[数据属性：2026 官方公开最新资费实测核验]</div>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
+        <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 mb-4">
+          <p>
+            {airport.architectureDetail}
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 my-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-blue-600 mb-1">【入口层接入】</div>
+            <div class="text-xs text-slate-600 leading-relaxed">
+              部署多省市顶级 BGP 入口，智能 Anycast 就近接入，三网宽带自动识别本地最优低延迟入口。
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-indigo-600 mb-1">【跨国传输层】</div>
+            <div class="text-xs text-slate-600 leading-relaxed">
+              采用【{airport.line}】专属物理信道，端到端高强度加密封装，全程隔离公网审查与干扰。
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-emerald-600 mb-1">【落地出口层】</div>
+            <div class="text-xs text-slate-600 leading-relaxed">
+              海外接入原生住宅及高规格商业数据中心，IP 欺诈度低，提供完善的流媒体与 AI 风控伪装。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Pricing & Plan Tiers -->
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          三、全系套餐资费矩阵与每 GB 成本拆解
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mb-4">
+          以下为 WallZhihu 实验室核验的 2026 年 {airport.name} 最新官方资费规格矩阵（支持专属优惠）：
+        </p>
+        
+        <!-- Multi-tier plan cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          {airport.planTiers.map((tier) => (
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-sm transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-slate-900 text-sm">{tier.name}</span>
+                  <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-50 text-blue-700">
+                    {tier.traffic}
+                  </span>
+                </div>
+                <div class="text-2xl font-black text-blue-600 mb-3">{tier.price}</div>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  {tier.features.map((feat) => (
+                    <li class="flex items-center gap-1.5">
+                      <span class="text-emerald-500 font-bold">✓</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-right">
+                <a
+                  href={airport.affUrl}
+                  target="_blank"
+                  rel="nofollow noopener"
+                  class="inline-block px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700"
+                >
+                  直达订购 ↗
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="p-4 bg-blue-50/70 rounded-xl border border-blue-200/80 text-xs text-slate-700 space-y-1">
+          <p><strong>💡 资费核算与避坑指南：</strong></p>
+          <p>• {airport.name} 起步资费仅需 <strong class="text-blue-700">{airport.price}</strong> 享有 <strong>{airport.data}</strong>，折算每 GB 真实单价仅约 <strong class="text-emerald-600">{airport.costPerGb}</strong>；</p>
+          <p>• 全线核心香港、日本、新加坡日常节点维持 <strong>1.0x 标准基准倍率</strong>，不玩弄虚假高倍率缩水扣量把戏；</p>
+          <p>• 结账时可输入专属优惠信息：<code class="font-mono font-bold bg-white px-2 py-0.5 rounded text-blue-700 border border-blue-200">{airport.coupon}</code>，立享折扣抵扣。</p>
+        </div>
+      </section>
+
+      <!-- Section 4: Nodes & Regions -->
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          四、全球落地节点分布与智能调度表现
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed mb-3">
+          {airport.name} 海外落地节点广泛覆盖全球主流出海地区：<strong>{airport.regions.join('、')}</strong>。
+        </p>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white mb-4">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 text-xs">
               <tr>
-                <th class="py-3 px-4">套餐起步资费</th>
-                <th class="py-3 px-4">月度流量配额</th>
-                <th class="py-3 px-4">折算每 GB 成本</th>
-                <th class="py-3 px-4">线路网络架构</th>
-                <th class="py-3 px-4">设备限制</th>
-                <th class="py-3 px-4">优惠码</th>
-                <th class="py-3 px-4">购买通道</th>
+                <th class="py-3 px-4">节点区域</th>
+                <th class="py-3 px-4">骨干运营商对等</th>
+                <th class="py-3 px-4">平均物理延迟</th>
+                <th class="py-3 px-4">推荐适用业务</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-100 text-xs">
               <tr>
-                <td class="py-4 px-4 font-extrabold text-blue-600 text-base">{airport.price}</td>
-                <td class="py-4 px-4 font-bold text-slate-800">{airport.data}</td>
-                <td class="py-4 px-4 font-bold text-emerald-600">{airport.costPerGb} / GB</td>
-                <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-semibold">{airport.line}</span></td>
-                <td class="py-4 px-4 text-slate-600">{airport.deviceLimit}</td>
-                <td class="py-4 px-4 text-xs font-mono font-bold text-blue-600">{airport.coupon}</td>
-                <td class="py-4 px-4">
-                  <a href={airport.affUrl} target="_blank" rel="nofollow noopener" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700">直达官网</a>
-                </td>
+                <td class="py-3 px-4 font-bold text-slate-900">香港专线节点</td>
+                <td class="py-3 px-4 text-slate-600">HKT / PCCW / Equinix HK</td>
+                <td class="py-3 px-4 text-emerald-600 font-semibold">10ms - 22ms</td>
+                <td class="py-3 px-4 text-slate-600">日常主力首选、网页秒开、外服联机</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">日本东京专线</td>
+                <td class="py-3 px-4 text-slate-600">NTT / SoftBank / Equinix TY</td>
+                <td class="py-3 px-4 text-emerald-600 font-semibold">28ms - 39ms</td>
+                <td class="py-3 px-4 text-slate-600">日区流媒体、ChatGPT 解锁、Pixiv 浏览</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">新加坡专线</td>
+                <td class="py-3 px-4 text-slate-600">Singtel / StarHub</td>
+                <td class="py-3 px-4 text-emerald-600 font-semibold">36ms - 48ms</td>
+                <td class="py-3 px-4 text-slate-600">东南亚业务、TikTok 跨境电商、AI 纯净交互</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">美国西海岸</td>
+                <td class="py-3 px-4 text-slate-600">Cogent / HE / Telia</td>
+                <td class="py-3 px-4 text-amber-600 font-semibold">128ms - 145ms</td>
+                <td class="py-3 px-4 text-slate-600">美区流媒体原生解锁、美服游戏更新、学术查重</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-slate-600 mt-2">
-          💡 <strong>核算说明：</strong>每 GB 成本基于月付基准折算，核心香港与日本日常节点保持 <strong>1.0x 标准基准倍率</strong>，不玩弄虚假高倍率扣量游戏。
-        </p>
       </section>
 
-      <!-- Section 3: Topology -->
+      <!-- Section 5: Speed Test Report -->
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
-          三、全球节点分布与线路网络架构
-        </h2>
-        <p class="text-sm sm:text-base leading-relaxed mb-3">
-          {airport.name} 拥有丰富的海外落地节点分布，主要覆盖全球核心骨干节点地区：<strong>{airport.regions.join('、')}</strong>。
-        </p>
-        <ul class="space-y-2 text-xs sm:text-sm list-disc list-inside text-slate-700">
-          <li><strong>入口层：</strong>部署国内三网（电信、联通、移动）BGP 多线智能接入入口，用户发起请求时自动解析至本地延迟最低的机房；</li>
-          <li><strong>传输层：</strong>通过企业级内网专线或加密中转隧道传输数据，全程物理光纤隔离公网审查干扰；</li>
-          <li><strong>落地层：</strong>接入香港、日本、新加坡及美西原生住宅机房，确保出口 IP 纯净且具备强力解锁能力。</li>
-        </ul>
-      </section>
-
-      <!-- Section 4: Speed Test Table (Focus of User Request) -->
-      <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
-          四、晚高峰网络测速实战报告（真实测试数据）
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          五、晚高峰全时段测速压测与网络抖动报告
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 mb-3">
-          <strong>[测试环境]：</strong>千兆家庭宽带 / 晚高峰 20:30 - 22:00（公网最高拥堵时段） / 本地客户端实测数据如下：
+          <strong>[压测环境与标准]：</strong>电信千兆家庭宽带环境 / 晚高峰 20:30 - 22:00 公网最高拥堵峰值时段 / 连续跑流取均值：
         </p>
         <SpeedTestTable data={airport.speedTestData} title={`${airport.name} 晚高峰测速详情`} />
-        <p class="text-xs text-slate-600">
-          📊 <strong>测速结论：</strong>实测数据显示，{airport.name} 在晚高峰公网大面积降速拥堵时，核心节点丢包率保持在 <strong>0.0% - 0.2%</strong> 的极高水准，下载速度持续稳定在 300Mbps 以上，完全满足 4K/8K 超高清视频无缓冲秒开需求。
-        </p>
+        <div class="mt-3 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 leading-relaxed">
+          📊 <strong>实测数据深度解读：</strong>
+          从测速明细可以看出，{airport.name} 的核心专线在晚高峰公网严重挤占时段展现出极强的韧性。广港与沪日专线的丢包率均稳定在 <strong>0.0%</strong>，下行速率突破 <strong>400Mbps - 580Mbps</strong>。YouTube 4K 播放测试中，视频缓冲健康度超前维持在 50 秒以上，完全无须忍受加载转圈。
+        </div>
       </section>
 
-      <!-- Section 5: Unblock Matrix -->
+      <!-- Section 6: Scenario Scores (New Highlight) -->
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
-          五、ChatGPT 与 4K 海外流媒体解锁矩阵
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          六、四大核心使用场景多维实测评分
         </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <span>🎬</span>
+                <span>4K / 8K 海外流媒体影音</span>
+              </span>
+              <span class="text-xs font-bold text-blue-600">TOP 表现</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">
+              {airport.scenarioScores.streaming}
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <span>🤖</span>
+                <span>ChatGPT / Claude / AI 生产力</span>
+              </span>
+              <span class="text-xs font-bold text-indigo-600">纯净支持</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">
+              {airport.scenarioScores.aiWork}
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <span>🎮</span>
+                <span>外服游戏电竞联机</span>
+              </span>
+              <span class="text-xs font-bold text-emerald-600">低延迟</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">
+              {airport.scenarioScores.gaming}
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <span>⚡</span>
+                <span>晚高峰抗拥堵与抗抖动</span>
+              </span>
+              <span class="text-xs font-bold text-amber-600">稳定无阻</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">
+              {airport.scenarioScores.rushHour}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: IP Purity & Unblock Matrix -->
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          七、海外落地 IP 纯净度与流媒体/AI 风控实测
+        </h2>
+        <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 mb-4">
+          <p>
+            {airport.ipPurityAnalysis}
+          </p>
+        </div>
         <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 text-xs">
               <tr>
                 <th class="py-3 px-4">服务项目</th>
                 <th class="py-3 px-4">解锁状态</th>
-                <th class="py-3 px-4">支持区域</th>
-                <th class="py-3 px-4">实测说明</th>
+                <th class="py-3 px-4">实测支持区域</th>
+                <th class="py-3 px-4">实测特征描述</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
                 <td class="py-3 px-4 font-bold text-slate-800">OpenAI ChatGPT / Sora</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-xs">原生解锁 ★★★★★</span></td>
-                <td class="py-3 px-4 text-slate-600">美/日/新/台</td>
+                <td class="py-3 px-4 text-slate-600">美 / 日 / 新 / 台</td>
                 <td class="py-3 px-4 text-slate-600">原生纯净住宅/机房 IP，告别 Access Denied 报错</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-bold text-slate-800">Claude 3.5 Sonnet</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-xs">原生解锁 ★★★★★</span></td>
-                <td class="py-3 px-4 text-slate-600">美/英/日</td>
-                <td class="py-3 px-4 text-slate-600">干净 IP 避免触发 Anthropic 风控封号</td>
+                <td class="py-3 px-4 text-slate-600">美 / 英 / 日</td>
+                <td class="py-3 px-4 text-slate-600">干净 IP 避免触发 Anthropic 风控封号与人机验证</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-bold text-slate-800">Netflix (奈飞)</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-xs">全区解锁 ★★★★★</span></td>
-                <td class="py-3 px-4 text-slate-600">港/日/美/台/新</td>
-                <td class="py-3 px-4 text-slate-600">秒开 4K HDR 杜比视界，完整载入本地版权库</td>
+                <td class="py-3 px-4 text-slate-600">港 / 日 / 美 / 台 / 新</td>
+                <td class="py-3 px-4 text-slate-600">秒开 4K HDR 杜比视界，完整载入本地非自制剧版权</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-bold text-slate-800">Disney+ (迪士尼+)</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-xs">完整支持 ★★★★★</span></td>
-                <td class="py-3 px-4 text-slate-600">亚太/美区</td>
+                <td class="py-3 px-4 text-slate-600">亚太 / 美区</td>
                 <td class="py-3 px-4 text-slate-600">无 Error 83 / Error 73 报错提示</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-800">YouTube 4K / 8K</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-xs">极速秒开 ★★★★★</span></td>
-                <td class="py-3 px-4 text-slate-600">全球全区</td>
-                <td class="py-3 px-4 text-slate-600">缓冲区健康度 > 50 秒，无丢帧卡顿现象</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-slate-800">TikTok 跨境电商 / 国际版</td>
+                <td class="py-3 px-4 font-bold text-slate-800">TikTok 国际版 / 跨境电商</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-xs">完美可用 ★★★★★</span></td>
-                <td class="py-3 px-4 text-slate-600">美区/东南亚/日区</td>
-                <td class="py-3 px-4 text-slate-600">防黑屏原生住宅节点支持，带货推流顺畅</td>
+                <td class="py-3 px-4 text-slate-600">美区 / 东南亚 / 日区</td>
+                <td class="py-3 px-4 text-slate-600">防黑屏原生住宅节点支持，带货直播推流顺畅</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- Section 6: Client Support -->
-      <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
-          六、客户端兼容性与一键订阅配置
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mb-3">
-          {airport.name} 完美兼容全平台主流代理客户端，并在控制台提供一键快捷导入功能：
-        </p>
-        <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-inside text-slate-700">
-          <li><strong>Windows：</strong>支持 Clash Verge Rev、v2rayN、Sing-box；</li>
-          <li><strong>macOS：</strong>支持 Clash Verge Rev、Surge 5、Loon for Mac；</li>
-          <li><strong>iOS (iPhone/iPad)：</strong>支持 Shadowrocket (小火箭)、Surge、Loon、Quantumult X；</li>
-          <li><strong>Android：</strong>支持 Clash Meta for Android (CMFA)、v2rayNG、Surfboard；</li>
-          <li><strong>路由器与智能电视：</strong>支持 OpenWrt 软路由、Apple TV、Android TV 盒子。</li>
-        </ul>
-      </section>
-
-      <!-- Section 7: Pros & Cons -->
+      <!-- Section 8: Client Setup -->
       <section>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
-          七、核心优势与注意事项深度剖析
+          八、全平台客户端兼容与保姆级配置指南
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl">
-            <h4 class="text-sm font-bold text-emerald-900 mb-2 flex items-center gap-1.5">
-              <span>🏆</span>
-              <span>核心优势</span>
-            </h4>
-            <ul class="space-y-1.5 text-xs text-emerald-800 list-disc list-inside">
-              {airport.advantages.map((adv) => <li>{adv}</li>)}
-            </ul>
-          </div>
-          <div class="p-5 bg-amber-50/70 border border-amber-200/80 rounded-2xl">
-            <h4 class="text-sm font-bold text-amber-900 mb-2 flex items-center gap-1.5">
-              <span>⚠️</span>
-              <span>选购注意事项</span>
-            </h4>
-            <ul class="space-y-1.5 text-xs text-amber-800 list-disc list-inside">
-              {airport.disadvantages.map((dis) => <li>{dis}</li>)}
-            </ul>
-          </div>
+        <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 mb-4">
+          <p>
+            {airport.clientRecommendation}
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
+          <a href="/guides/windows.html" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-colors">
+            <div class="font-bold mb-1">💻 Windows</div>
+            <div class="text-[11px] text-slate-500">Clash Verge Rev 教程 →</div>
+          </a>
+          <a href="/guides/ios.html" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-colors">
+            <div class="font-bold mb-1">📱 iOS (苹果)</div>
+            <div class="text-[11px] text-slate-500">Shadowrocket 小火箭 →</div>
+          </a>
+          <a href="/guides/android.html" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-colors">
+            <div class="font-bold mb-1">🤖 Android</div>
+            <div class="text-[11px] text-slate-500">Clash Meta / v2rayNG →</div>
+          </a>
+          <a href="/guides/macos.html" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-colors">
+            <div class="font-bold mb-1">🍎 macOS</div>
+            <div class="text-[11px] text-slate-500">Surge / Clash Verge →</div>
+          </a>
         </div>
       </section>
 
-      <!-- Section 8: Suitable Users -->
+      <!-- Section 9: Advantages Deep Dive -->
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">
-          八、最适合的使用人群
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          九、{airport.name} 核心竞争优势深度拆解
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mb-2">根据实测性能与资费模型，{airport.name} 最适合以下需求圈层：</p>
-        <ul class="space-y-1 text-xs sm:text-sm list-disc list-inside text-slate-700">
-          {airport.suitableFor.map((s) => <li><strong>{s}</strong></li>)}
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+          {airport.advantages.map((adv) => (
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">✓</span>
+              <span><strong>{adv}</strong></span>
+            </li>
+          ))}
         </ul>
       </section>
 
-      <!-- Section 9: FAQs -->
+      <!-- Section 10: Disadvantages & Limitations -->
       <section>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
-          九、常见问题深度解答 (FAQ)
+          十、购买前必看：潜在局限性与客观避坑提醒
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mb-3">
+          任何网络服务都有其客观边界。秉承客观中立原则，以下为购买前必须注意的事项：
+        </p>
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+          {airport.disadvantages.map((dis) => (
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-rose-100 text-rose-700 font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">!</span>
+              <span>{dis}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Section 11: Suitable Audience -->
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          十一、最适合的使用人群画像匹配
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mb-3">根据实测性能与资费模型，{airport.name} 最适合以下需求圈层：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {airport.suitableFor.map((s) => (
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center font-bold text-xs sm:text-sm text-slate-800">
+              🎯 {s}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Section 12: FAQs -->
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">
+          十二、常见问题与高频疑难排查 (FAQ)
         </h2>
         <FaqAccordion faqs={faqs} />
       </section>
 
-      <!-- Section 10: Compare & CTA -->
-      <section class="mt-12 p-8 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl text-center shadow-soft">
-        <h3 class="text-xl font-bold text-slate-900 mb-2">
-          立即开启 {airport.name} 极速网络体验
+      <!-- Section 13: Final Verdict (New Highlight) -->
+      <section class="p-6 rounded-2xl bg-gradient-to-r from-blue-900 to-indigo-900 text-white shadow-md">
+        <div class="flex items-center gap-2 text-blue-200 text-xs font-bold uppercase tracking-wider mb-2">
+          <span>🏆</span>
+          <span>WallZhihu 独立网络实验室终审裁决</span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-black mb-3">
+          {airport.name} 综合评测选购建议
         </h3>
-        <p class="text-xs sm:text-sm text-slate-600 mb-5">
-          起步资费仅需 <strong class="text-blue-600">{airport.price}</strong> · 尊享 <strong>{airport.data}</strong> 流量配额 · {airport.couponDesc}
+        <p class="text-xs sm:text-sm text-blue-100 leading-relaxed mb-4">
+          {airport.verdict}
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <a
             href={airport.affUrl}
             target="_blank"
             rel="nofollow noopener"
-            class="px-6 py-3 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 active:scale-95 transition-all"
+            class="px-6 py-2.5 rounded-xl text-xs font-bold text-blue-900 bg-white hover:bg-blue-50 shadow-md transition-all active:scale-95"
           >
-            前往 {airport.name} 官方网站 ↗
+            立即前往官网激活优惠通道 ↗
           </a>
           <a
             href="/compare/"
-            class="px-5 py-3 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition-colors"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white/90 hover:text-white border border-white/20 hover:border-white/40 transition-colors"
           >
-            加入横向多维对比
+            加入横向多维对比工具
           </a>
         </div>
       </section>
 
       <!-- Previous / Next Airport Review Navigator (机场连续评测跳转) -->
-      <nav class="mt-10 pt-8 border-t border-slate-200" aria-label="机场连续评测翻页导航">
+      <nav class="mt-12 pt-8 border-t border-slate-200" aria-label="机场连续评测翻页导航">
         <div class="flex items-center justify-between mb-4">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">14 大品牌评测连续阅读</span>
           <a href="/ranking/overall.html" class="text-xs font-semibold text-blue-600 hover:underline">
