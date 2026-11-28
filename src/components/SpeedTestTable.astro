@@ -22,29 +22,29 @@ const { data, title = '晚高峰 20:30 - 22:00 实测数据' } = Astro.props;
   )}
 
   <div class="overflow-x-auto">
-    <table class="w-full text-left text-xs border-collapse">
+    <table class="w-full min-w-[660px] text-left text-xs border-collapse">
       <thead>
         <tr class="bg-slate-800/60 text-slate-300 uppercase text-[11px] font-semibold border-b border-white/10">
-          <th class="py-3 px-4">测试节点</th>
-          <th class="py-3 px-4">Ping 延迟</th>
-          <th class="py-3 px-4">Jitter 抖动</th>
-          <th class="py-3 px-4">下行带宽</th>
-          <th class="py-3 px-4">上行带宽</th>
-          <th class="py-3 px-4">丢包率</th>
-          <th class="py-3 px-4">YouTube 4K 实测</th>
+          <th class="py-3 px-4 whitespace-nowrap">测试节点</th>
+          <th class="py-3 px-4 whitespace-nowrap">Ping 延迟</th>
+          <th class="py-3 px-4 whitespace-nowrap">Jitter 抖动</th>
+          <th class="py-3 px-4 whitespace-nowrap">下行带宽</th>
+          <th class="py-3 px-4 whitespace-nowrap">上行带宽</th>
+          <th class="py-3 px-4 whitespace-nowrap">丢包率</th>
+          <th class="py-3 px-4 whitespace-nowrap">YouTube 4K 实测</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-white/10">
         {data.map((row) => (
           <tr class="hover:bg-white/5 transition-colors">
-            <td class="py-3 px-4 font-bold text-white">{row.node}</td>
-            <td class="py-3 px-4 font-bold text-cyan-400">{row.ping}</td>
-            <td class="py-3 px-4 text-slate-300">{row.jitter}</td>
-            <td class="py-3 px-4 font-bold text-emerald-400">{row.download}</td>
-            <td class="py-3 px-4 text-slate-300">{row.upload}</td>
-            <td class="py-3 px-4 font-medium text-slate-200">{row.loss}</td>
-            <td class="py-3 px-4">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
+            <td class="py-3 px-4 font-bold text-white whitespace-nowrap">{row.node}</td>
+            <td class="py-3 px-4 font-bold text-cyan-400 whitespace-nowrap">{row.ping}</td>
+            <td class="py-3 px-4 text-slate-300 whitespace-nowrap">{row.jitter}</td>
+            <td class="py-3 px-4 font-bold text-emerald-400 whitespace-nowrap">{row.download}</td>
+            <td class="py-3 px-4 text-slate-300 whitespace-nowrap">{row.upload}</td>
+            <td class="py-3 px-4 font-medium text-slate-200 whitespace-nowrap">{row.loss}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
                 {row.ytb4k}
               </span>
             </td>
