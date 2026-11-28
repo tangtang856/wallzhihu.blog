@@ -15,43 +15,43 @@ const keywords = '机场推荐, 梯子推荐, 性价比机场, 翻墙教程, 科
     
     <!-- Hero / Section Header -->
     <div class="max-w-3xl mb-12">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-3 shadow-sm">
         <span>Knowledge & Review Articles</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4 drop-shadow-sm">
         科学上网深度评测与知识库
       </h1>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-        系统收录共 <strong>{blogs.length}</strong> 篇原创长文，覆盖高性价比机场推荐、IPLC 物理专线架构、流媒体与 ChatGPT 纯净节点解锁避坑、客户端智能分流进阶等全方位干货。
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+        系统收录共 <strong class="text-white">{blogs.length}</strong> 篇原创长文，覆盖高性价比机场推荐、IPLC 物理专线架构、流媒体与 ChatGPT 纯净节点解锁避坑、客户端智能分流进阶等全方位干货。
       </p>
     </div>
 
     <!-- Article Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {blogs.map((b) => (
-        <article class="bg-white rounded-2xl border border-slate-200/80 hover:border-blue-400 p-6 shadow-soft hover:shadow-glow transition-all duration-300 flex flex-col justify-between group">
+        <article class="bg-slate-900/80 backdrop-blur-md rounded-2xl border border-white/15 hover:border-cyan-400/60 p-6 shadow-xl hover:shadow-cyan-500/10 transition-all duration-300 flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                 {b.data.category}
               </span>
-              <span class="text-[11px] text-slate-600 font-medium">
+              <span class="text-[11px] text-slate-400 font-medium">
                 {b.data.date}
               </span>
             </div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-2.5">
+            <h2 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug mb-2.5">
               <a href={`/blog/${b.slug}.html`} class="hover:underline">
                 {b.data.h1 || b.data.title}
               </a>
             </h2>
-            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
               {b.data.description}
             </p>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-slate-600 font-medium">WallZhihu 实验室</span>
-            <a href={`/blog/${b.slug}.html`} class="font-bold text-blue-600 group-hover:text-blue-700 flex items-center gap-0.5">
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-medium">WallZhihu 实验室</span>
+            <a href={`/blog/${b.slug}.html`} class="font-bold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-0.5">
               <span>阅读全文</span>
               <span>→</span>
             </a>

@@ -63,6 +63,8 @@ for (const filePath of htmlFiles) {
   content = content.replace(/href="\/"/g, `href="${prefix}index.html"`);
   content = content.replace(/href="\/_astro\//g, `href="${prefix}_astro/`);
   content = content.replace(/src="\/_astro\//g, `src="${prefix}_astro/`);
+  content = content.replace(/src="\/images\//g, `src="${prefix}images/`);
+  content = content.replace(/url\(['"]?\/images\//g, `url('${prefix}images/`);
   content = content.replace(/href="\/favicon\.svg"/g, `href="${prefix}favicon.svg"`);
 
   content = content.replace(/href="\/compare\/"/g, `href="${prefix}compare/index.html"`);

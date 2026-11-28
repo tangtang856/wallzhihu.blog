@@ -54,7 +54,7 @@ if (urlArg) {
     `https://${config.host}/`,
     `https://${config.host}/recommend/budget.html`,
     `https://${config.host}/recommend/premium.html`,
-    `https://${config.host}/recommend/stable.html`,
+    `https://${config.host}/ranking/stable.html`,
     `https://${config.host}/recommend/ai.html`,
     `https://${config.host}/ranking/overall.html`,
     `https://${config.host}/ranking/value.html`,

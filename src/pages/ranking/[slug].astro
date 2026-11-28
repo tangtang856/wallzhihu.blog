@@ -57,22 +57,22 @@ const keywords = '机场排行, 机场推荐, 性价比机场, 梯子排行榜, 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
     
     <div class="max-w-3xl mb-10">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-3 shadow-sm">
         <span>Ranking Matrix</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3 drop-shadow-sm">
         {h1}
       </h1>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
         {description}
       </p>
 
       <!-- Tabs -->
       <div class="flex flex-wrap items-center gap-2 mt-6">
-        <a href="/ranking/overall.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'overall' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>综合实力榜</a>
-        <a href="/ranking/value.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'value' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>性价比单价榜</a>
-        <a href="/ranking/budget.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'budget' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>10元内低预算榜</a>
-        <a href="/ranking/stable.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'stable' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}>晚高峰稳定专线榜</a>
+        <a href="/ranking/overall.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'overall' ? 'bg-cyan-500 text-slate-950 font-extrabold shadow-md' : 'bg-slate-900/80 border border-white/15 text-slate-300 hover:border-cyan-400/50 hover:text-white'}`}>综合实力榜</a>
+        <a href="/ranking/value.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'value' ? 'bg-cyan-500 text-slate-950 font-extrabold shadow-md' : 'bg-slate-900/80 border border-white/15 text-slate-300 hover:border-cyan-400/50 hover:text-white'}`}>性价比单价榜</a>
+        <a href="/ranking/budget.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'budget' ? 'bg-cyan-500 text-slate-950 font-extrabold shadow-md' : 'bg-slate-900/80 border border-white/15 text-slate-300 hover:border-cyan-400/50 hover:text-white'}`}>10元内低预算榜</a>
+        <a href="/ranking/stable.html" class={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${type === 'stable' ? 'bg-cyan-500 text-slate-950 font-extrabold shadow-md' : 'bg-slate-900/80 border border-white/15 text-slate-300 hover:border-cyan-400/50 hover:text-white'}`}>晚高峰稳定专线榜</a>
       </div>
     </div>
 
