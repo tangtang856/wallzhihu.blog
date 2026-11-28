@@ -39,11 +39,11 @@ const { title, description, keywords, canonicalUrl, type = 'website', schema } =
     <img
       src="/images/bg-earth.jpg"
       alt="Global Network Background"
-      class="w-full h-full object-cover object-center fixed inset-0 opacity-90 contrast-[1.08] brightness-[1.02]"
-      style="image-rendering: -webkit-optimize-contrast;"
+      class="w-full h-full object-cover object-center fixed inset-0 opacity-100 contrast-[1.12] brightness-[1.05] saturate-[1.10]"
+      style="image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges;"
     />
-    <!-- Deep space subtle dark gradient to ensure text readability without blurring background -->
-    <div class="absolute inset-0 bg-slate-950/50"></div>
+    <!-- Transparent gradient vignette: Keeps Earth glowing highlights 100% sharp and brilliant -->
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-slate-950/15 to-slate-950/60"></div>
   </div>
 
   <Header />
