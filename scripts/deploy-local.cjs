@@ -41,6 +41,14 @@ if (fs.existsSync(publicImages)) {
   copyRecursive(publicImages, rootImages);
 }
 
+// Ensure sitemap.xml exists as an alias for sitemap-index.xml for Bing / Google webmaster tools
+if (fs.existsSync(path.join(rootDir, 'sitemap-index.xml'))) {
+  fs.copyFileSync(path.join(rootDir, 'sitemap-index.xml'), path.join(rootDir, 'sitemap.xml'));
+}
+if (fs.existsSync(path.join(distDir, 'sitemap-index.xml'))) {
+  fs.copyFileSync(path.join(distDir, 'sitemap-index.xml'), path.join(distDir, 'sitemap.xml'));
+}
+
 console.log('✓ Copied all files to repository root.');
 
 // 2. Fix all root-absolute paths in HTML files to strictly relative paths
