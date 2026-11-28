@@ -99,33 +99,18 @@ Gmail: xintangtang888@gmail.com
         prose-a:text-cyan-400 prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
         prose-strong:text-white
         prose-code:text-cyan-300 prose-code:bg-slate-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs">  <h2>一、为 Git 单独配置 Socks5 / HTTP 代理</h2>
-      <p>打开终端，运行命令：<code>git config --global http.proxy http://127.0.0.1:7897</code> 和 <code>git config --global https.proxy http://127.0.0.1:7897</code>。此时克隆海外开源代码仓库即可跑满带宽。</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  &#x3C;h2>二、配置 PowerShell / Bash 临时环境变量&#x3C;/h2></span></span>
-<span class="line"><span>  &#x3C;p>在终端中输入：&#x3C;code>$env:http_proxy="http://127.0.0.1:7897"; $env:https_proxy="http://127.0.0.1:7897"&#x3C;/code>，当前窗口内的 curl、wget、python pip 即可全部走代理通道。&#x3C;/p></span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>  &#x3C;h2>三、最省心解法：开启客户端 Tun 模式&#x3C;/h2></span></span>
-<span class="line"><span>  &#x3C;p>如果您不想每次手动配置命令行环境变量，只需在 Clash Verge 中开启【Tun 模式】，整机内核所有命令行工具将自动透明加速。&#x3C;/p></span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>  &#x3C;h2>四、常见疑问与故障排查 (FAQ)&#x3C;/h2></span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>  &#x3C;div class="faq-item"></span></span>
-<span class="line"><span>    &#x3C;button class="faq-question"></span></span>
-<span class="line"><span>      &#x3C;span>如何取消 Git 代理设置？&#x3C;/span></span></span>
-<span class="line"><span>      &#x3C;span class="faq-icon">▼&#x3C;/span></span></span>
-<span class="line"><span>    &#x3C;/button></span></span>
-<span class="line"><span>    &#x3C;div class="faq-answer"></span></span>
-<span class="line"><span>      运行命令：&#x3C;code>git config --global --unset http.proxy&#x3C;/code> 即可快速恢复原生直连。</span></span>
-<span class="line"><span>    &#x3C;/div></span></span>
-<span class="line"><span>  &#x3C;/div></span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>  &#x3C;h2>五、相关实用工具与节点推荐&#x3C;/h2></span></span>
-<span class="line"><span>  &#x3C;p>完成客户端配置后，您可以搭配高可用节点畅享高速连接：&#x3C;/p></span></span>
-<span class="line"><span>  &#x3C;ul></span></span>
-<span class="line"><span>    &#x3C;li>查看 14 大主流品牌天梯榜单：&#x3C;a href="../ranking/overall.html">《2026 全网优质机场节点综合实力排行榜》&#x3C;/a>&#x3C;/li></span></span>
-<span class="line"><span>    &#x3C;li>挑选高性价比平价套餐：&#x3C;a href="../recommend/budget.html">《2026 高性价比与平价实用机场推荐》&#x3C;/a>&#x3C;/li></span></span>
-<span class="line"><span>    &#x3C;li>多品牌实时参数对比：&#x3C;a href="../compare/index.html">《机场多维横向参数对比工具》&#x3C;/a>&#x3C;/li></span></span>
-<span class="line"><span>  &#x3C;/ul></span></span>
-<span class="line"><span>&#x3C;/div></span></span></code></pre>  </article> <!-- FAQ Section --> <section class="mt-12 pt-8 border-t border-white/10"> <h2 class="text-xl sm:text-2xl font-bold text-white mb-4">
+<p>打开终端，运行命令：<code>git config --global http.proxy http://127.0.0.1:7897</code> 和 <code>git config --global https.proxy http://127.0.0.1:7897</code>。此时克隆海外开源代码仓库即可跑满带宽。</p>
+<h2>二、配置 PowerShell / Bash 临时环境变量</h2>
+<p>在终端中输入：<code>$env:http_proxy="http://127.0.0.1:7897"; $env:https_proxy="http://127.0.0.1:7897"</code>，当前窗口内的 curl、wget、python pip 即可全部走代理通道。</p>
+<h2>三、最省心解法：开启客户端 Tun 模式</h2>
+<p>如果您不想每次手动配置命令行环境变量，只需在 Clash Verge 中开启【Tun 模式】，整机内核所有命令行工具将自动透明加速。</p>
+<h2>四、相关实用工具与节点推荐</h2>
+<p>完成客户端配置后，您可以搭配高可用节点畅享高速连接：</p>
+<ul>
+<li>查看 14 大主流品牌天梯榜单：<a href="../ranking/overall.html">《2026 全网优质机场节点综合实力排行榜》</a></li>
+<li>挑选高性价比平价套餐：<a href="../recommend/budget.html">《2026 高性价比与平价实用机场推荐》</a></li>
+<li>多品牌实时参数对比：<a href="../compare/index.html">《机场多维横向参数对比工具》</a></li>
+</ul>  </article> <!-- FAQ Section --> <section class="mt-12 pt-8 border-t border-white/10"> <h2 class="text-xl sm:text-2xl font-bold text-white mb-4">
 常见问题解答 (FAQ)
 </h2> <div class="my-6 space-y-3"> <details class="group bg-slate-900/80 backdrop-blur-md rounded-xl border border-white/15 overflow-hidden shadow-lg hover:border-cyan-400/50 transition-colors text-white"> <summary class="flex items-center justify-between px-5 py-4 cursor-pointer text-sm font-bold text-white select-none group-open:bg-cyan-950/40 group-open:text-cyan-300 transition-colors"> <span>1. 如何取消 Git 代理设置？</span> <span class="ml-4 flex-shrink-0 w-5 h-5 rounded-full bg-white/10 group-open:bg-cyan-500/20 flex items-center justify-center text-xs text-slate-300 group-open:text-cyan-300 group-open:rotate-180 transition-transform duration-200">
 ▼
