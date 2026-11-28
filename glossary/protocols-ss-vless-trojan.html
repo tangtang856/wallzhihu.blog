@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主流翻墙协议科普：SS、SSR、V2Ray、Trojan与Hysteria2对比 | WallZhihu</title>
+  <meta name="description" content="专业术语百科：Shadowsocks、Vmess、VLESS、Trojan、Hysteria2与TUIC协议全面对比。解析各协议的加密强度、特征伪装、UDP加速及对恶劣网络环境的抗封锁表现。">
+  <meta name="keywords" content="翻墙协议, Shadowsocks, Vmess, VLESS, Trojan, Hysteria2, 协议对比">
+  <link rel="canonical" href="https://wallzhihu.blog/glossary/protocols-ss-vless-trojan.html">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wallzhihu.blog/glossary/protocols-ss-vless-trojan.html">
+  <meta property="og:title" content="主流翻墙协议科普：SS、SSR、V2Ray、Trojan与Hysteria2对比">
+  <meta property="og:description" content="主流代理通信协议技术演进史与各协议深度对比。">
+  
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo">
+        <span>WallZhihu</span>
+        <span class="brand-badge">2026 节点指南</span>
+      </a>
+      <button class="menu-toggle" aria-label="切换菜单" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">首页</a></li>
+          <li><a href="../recommend/budget.html" class="nav-link">机场推荐</a></li>
+          <li><a href="../ranking/overall.html" class="nav-link">机场排行</a></li>
+          <li><a href="../review/tagvpn.html" class="nav-link">机场评测</a></li>
+          <li><a href="../compare/index.html" class="nav-link">机场对比</a></li>
+          <li><a href="../guides/windows.html" class="nav-link">使用教程</a></li>
+          <li><a href="../blog/how-to-choose-airport.html" class="nav-link">博客文章</a></li>
+          <li><a href="../compare/index.html" class="btn-header-cta">对比工具</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <ul class="breadcrumb">
+      <li><a href="../index.html">首页</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li><a href="../blog/how-to-choose-airport.html">知识百科</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li>主流翻墙协议深度科普</li>
+    </ul>
+  </div>
+
+  <main class="container prose-container" style="padding-bottom: 4rem;">
+    <div class="article-header">
+      <span class="badge badge-primary">术语百科词条</span>
+      <h1 style="margin-top: 0.5rem;">Shadowsocks、VLESS、Trojan 与 Hysteria2 协议深度解析</h1>
+      <div class="article-meta">
+        <span>词条分类：网络通信加密</span>
+        <span>审校：WallZhihu 评测编辑部</span>
+        <span>更新日期：2026-11-20</span>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <h2>一、四大主力协议特性对比</h2>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>协议名称</th>
+              <th>底层基础</th>
+              <th>主要优势</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Shadowsocks (SS)</strong></td>
+              <td>TCP / UDP 对称加密</td>
+              <td>轻量高效、CPU 开销极低、客户端生态最完善</td>
+              <td>BGP 中转与 IPLC 专线（内部传输无需复杂伪装）</td>
+            </tr>
+            <tr>
+              <td><strong>Trojan</strong></td>
+              <td>TLS / HTTPS 伪装</td>
+              <td>流量特征完全模拟正常 HTTPS 网页访问，抗审查强</td>
+              <td>公网直连与普通隧道穿透</td>
+            </tr>
+            <tr>
+              <td><strong>VLESS (Reality)</strong></td>
+              <td>TLS 借牌借证伪装</td>
+              <td>无需自建证书，可直接借用知名海外大站 TLS 握手特征</td>
+              <td>新型抗深度包检测 (DPI) 场景</td>
+            </tr>
+            <tr>
+              <td><strong>Hysteria2 (歇斯底里)</strong></td>
+              <td>修改版 QUIC (UDP)</td>
+              <td>在恶劣丢包网络（丢包率 20%+）下仍能暴力跑满带宽</td>
+              <td>晚高峰恶劣国际公网环境直连救星</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>二、机场选购协议指引</h2>
+      <p>
+        <strong>误区提醒：</strong>并非协议越新机场就越好。对于拥有优质 <strong>IPLC 专线</strong>的机场（如 TAG VPN、WgetCloud），采用经典的 Shadowsocks 协议反而由于加解密开销极小而具备更低的延迟和更高的吞吐稳定性；只有在<strong>公网直连</strong>容易被干扰的情况下，才需要依赖 Trojan 或 Hysteria2 复杂的伪装算法。
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 WallZhihu.blog · <a href="../index.html" style="color: #94a3b8;">返回首页</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

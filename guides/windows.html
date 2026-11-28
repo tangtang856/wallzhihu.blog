@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows电脑科学上网教程 - Clash Verge Rev与v2rayN配置指南 | WallZhihu</title>
+  <meta name="description" content="2026最新Windows电脑科学上网完全配置教程。手把手指导Clash Verge Rev下载、内核切换、Tun虚拟网卡模式接管系统流量与订阅链接一键导入。">
+  <meta name="keywords" content="Windows翻墙教程, Clash Verge Rev, v2rayN教程, 电脑梯子教程, 机场节点配置, 科学上网">
+  <link rel="canonical" href="https://wallzhihu.blog/guides/windows.html">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wallzhihu.blog/guides/windows.html">
+  <meta property="og:title" content="Windows电脑科学上网教程 - Clash Verge Rev与v2rayN配置指南">
+  <meta property="og:description" content="零基础掌握Windows端现代客户端配置与分流技巧。">
+  
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo">
+        <span>WallZhihu</span>
+        <span class="brand-badge">2026 节点指南</span>
+      </a>
+      <button class="menu-toggle" aria-label="切换菜单" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">首页</a></li>
+          <li><a href="../recommend/budget.html" class="nav-link">机场推荐</a></li>
+          <li><a href="../ranking/overall.html" class="nav-link">机场排行</a></li>
+          <li><a href="../review/tagvpn.html" class="nav-link">机场评测</a></li>
+          <li><a href="../compare/index.html" class="nav-link">机场对比</a></li>
+          <li><a href="windows.html" class="nav-link active">使用教程</a></li>
+          <li><a href="../blog/how-to-choose-airport.html" class="nav-link">博客文章</a></li>
+          <li><a href="../compare/index.html" class="btn-header-cta">对比工具</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <ul class="breadcrumb">
+      <li><a href="../index.html">首页</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li><a href="windows.html">教程中心</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li>Windows 客户端完整配置实战</li>
+    </ul>
+  </div>
+
+  <main class="container prose-container" style="padding-bottom: 4rem;">
+    <div class="article-header">
+      <span class="badge badge-primary">新手实战教程</span>
+      <h1 style="margin-top: 0.5rem;">Windows 平台科学上网客户端完整配置教程</h1>
+      <div class="article-meta">
+        <span>编写：WallZhihu 技术组</span>
+        <span>更新日期：2026-11-20</span>
+        <span>适用系统：Windows 10 / Windows 11 (64位)</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 为什么选择 Clash Verge Rev 替代已停更的 CFW？</div>
+      <p style="margin: 0; font-size: 0.95rem;">
+        原 Clash for Windows (CFW) 早已停更且内核陈旧。由开源社区活跃维护的 <strong>Clash Verge Rev</strong> 采用现代化 Tauri 框架构建，不仅内存占用大幅降低，且内嵌支持 Clash Meta (Mihomo) 最新核心，完美解决系统代理失效与 UWP 应用免代理问题。
+      </p>
+    </div>
+
+    <div class="article-content">
+      <h2>步骤一：获取并安装客户端</h2>
+      <ol>
+        <li>从官方 GitHub Release 页面或您购买的机场后台下载带有 <code>x64-setup.exe</code> 的安装包；</li>
+        <li>双击运行安装向导，一路保持默认即可完成安装；</li>
+        <li>首次启动时若弹出 Windows Defender 防火墙权限请求，请务必全部勾选并允许访问。</li>
+      </ol>
+
+      <h2>步骤二：获取并导入机场订阅链接</h2>
+      <ol>
+        <li>登录您购买的机场用户后台（如 <a href="../review/flyingbird.html">FlyingBird</a> 或 <a href="../review/tagvpn.html">TAG VPN</a>）；</li>
+        <li>在“仪表盘”中找到 <strong>“一键导入 Clash”</strong> 或手动点击 <strong>“复制订阅链接”</strong>；</li>
+        <li>打开 Clash Verge Rev，点击左侧菜单栏的 <strong>“订阅 (Profiles)”</strong>；</li>
+        <li>将复制好的订阅链接粘贴至上方输入框中，点击 <strong>“导入 (Import)”</strong> 按钮；</li>
+        <li>等待右下角提示“订阅更新成功”，选中该订阅并设为主配置。</li>
+      </ol>
+
+      <h2>步骤三：选择代理节点并开启连接</h2>
+      <ol>
+        <li>点击左侧 <strong>“代理 (Proxies)”</strong> 菜单；</li>
+        <li>模式建议保持默认的 <strong>“规则 (Rule)”</strong>（实现国内外流量自动智能分流）；</li>
+        <li>在策略组中，选择延迟较低的香港、日本或新加坡节点；</li>
+        <li>回到左侧 <strong>“设置 (Settings)”</strong> 页面，打开 <strong>“系统代理 (System Proxy)”</strong> 开关；</li>
+        <li>如果遇到某些特定客户端（如 Git、命令行、游戏或 Spotify）不走代理，只需在设置中开启 <strong>“Tun 模式 (Tun Mode)”</strong> 即可接管整机所有网络流量。</li>
+      </ol>
+
+      <h2>步骤四：测试与连通性验证</h2>
+      <p>
+        打开浏览器，访问 <code>https://www.google.com</code> 或 <code>https://www.youtube.com</code>。若能秒开并显示正常界面，同时访问 <code>https://www.baidu.com</code> 依然快速且 IP 处于国内，即说明分流配置成功。
+      </p>
+
+      <h2>延伸教程导航</h2>
+      <ul>
+        <li>手机端配置：<a href="android.html">Android 安卓手机配置指南</a> · <a href="ios.html">iOS 苹果小火箭配置指南</a></li>
+        <li>进阶知识：<a href="../blog/clash-verge-rev-tutorial.html">《新一代 Clash Verge Rev 深度优化与自定分流规则》</a></li>
+        <li>选购推荐：<a href="../recommend/budget.html">高性价比机场推荐</a> · <a href="../ranking/overall.html">2026 综合排行榜</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 WallZhihu.blog · <a href="../index.html" style="color: #94a3b8;">返回首页</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

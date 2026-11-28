@@ -1,0 +1,33 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Commercial/Navigational,https://wallzhihu.blog/,Homepage,P0,2026专业机场推荐与梯子推荐门户 - 优质性价比VPN机场节点导航,2026 精选高速稳定机场推荐与梯子选购指南
+梯子推荐,Commercial/Informational,https://wallzhihu.blog/,Homepage,P0,2026专业机场推荐与梯子推荐门户 - 优质性价比VPN机场节点导航,2026 精选高速稳定机场推荐与梯子选购指南
+机场节点,Informational/Navigational,https://wallzhihu.blog/ranking/overall.html,Ranking,P0,2026机场节点综合实力排行榜 - 稳定高速VPN节点实测对比,2026 全网优质机场节点综合实力排行榜
+性价比机场,Commercial/Transactional,https://wallzhihu.blog/recommend/budget.html,Topic,P0,2026高性价比机场推荐 - 便宜好用的高流量VPN节点精选,2026 高性价比与平价实用机场推荐专题
+vpn,Informational/Commercial,https://wallzhihu.blog/blog/how-to-choose-airport.html,Blog,P0,新手如何挑选适合自己的机场与VPN梯子？2026选购避坑全攻略,新手如何挑选适合自己的机场与VPN梯子？
+vpn推荐,Commercial,https://wallzhihu.blog/ranking/value.html,Ranking,P0,2026最新VPN推荐与性价比排行榜 - 真实每GB单价测算与评测,2026 梯子与VPN机场性价比排行榜
+vpn机场,Commercial/Informational,https://wallzhihu.blog/recommend/stable.html,Topic,P0,2026稳定防失联VPN机场推荐 - 晚高峰不卡顿BGP专线节点,2026 稳定优先防失联VPN机场精选
+vpn节点,Informational/Commercial,https://wallzhihu.blog/recommend/premium.html,Topic,P1,2026高端专线VPN节点推荐 - 原生IPLC与IEPL独立带宽节点,2026 高端BGP与IPLC专线VPN节点推荐
+便宜机场,Commercial,https://wallzhihu.blog/ranking/budget.html,Ranking,P1,2026低预算平价机场排行榜 - 10元以下月付轻量VPN节点排行,2026 低预算平价机场与梯子排行榜
+稳定机场,Commercial,https://wallzhihu.blog/ranking/stable.html,Ranking,P1,2026高可用稳定性机场排行榜 - 晚高峰99.9%可用率梯子排行,2026 高可用稳定性机场排行榜
+AI节点推荐,Commercial/Informational,https://wallzhihu.blog/recommend/ai.html,Topic,P1,2026 ChatGPT与Claude专用AI机场节点推荐 - 原生纯净IP防封号,ChatGPT 与 Claude 专用原生解锁机场推荐
+流媒体机场,Commercial/Informational,https://wallzhihu.blog/recommend/streaming.html,Topic,P1,2026 Netflix/Disney+/YouTube 4K流媒体解锁机场推荐,2026 4K流媒体原生解锁机场与节点推荐
+新手入门机场,Commercial/Informational,https://wallzhihu.blog/recommend/beginner.html,Topic,P1,2026新手友好型机场推荐 - 一键导入客户端与零基础配置,2026 新手友好型开箱即用机场推荐
+机场横向对比,Commercial/Comparison,https://wallzhihu.blog/compare/index.html,Tool,P1,机场横向对比工具 - 实时对比价格、节点、协议与解锁能力,多维度机场与VPN梯子横向参数对比工具
+Windows梯子教程,Tutorial,https://wallzhihu.blog/guides/windows.html,Guide,P1,Windows电脑科学上网教程 - Clash Verge Rev与v2rayN配置指南,Windows 平台科学上网客户端完整配置教程
+Android翻墙教程,Tutorial,https://wallzhihu.blog/guides/android.html,Guide,P1,安卓手机科学上网指南 - Clash Meta与v2rayNG导入教程,Android 手机科学上网客户端配置完全指南
+iOS小火箭配置,Tutorial,https://wallzhihu.blog/guides/ios.html,Guide,P1,苹果iOS配置小火箭Shadowrocket教程 - 订阅节点导入与分流,iOS 苹果设备 Shadowrocket / Surge 配置指南
+Mac电脑梯子配置,Tutorial,https://wallzhihu.blog/guides/macos.html,Guide,P1,macOS苹果电脑科学上网指南 - Clash Verge Rev配置实战,macOS 平台科学上网客户端使用与配置实战
+TAG VPN评测,Review,https://wallzhihu.blog/review/tagvpn.html,Review,P1,TAG VPN深度实测评测 - 全球90+国家落地与极速IPLC专线,TAG VPN 深度综合评测报告
+飞鸟云评测,Review,https://wallzhihu.blog/review/flyingbird.html,Review,P1,FlyingBird飞鸟云机场评测 - BGP内网中转专线性价比解析,FlyingBird 飞鸟云机场实测分析与选购建议
+快狗云评测,Review,https://wallzhihu.blog/review/kuaigou.html,Review,P1,快狗云KuaiGou深度评测 - 稳定平价与高流量套餐解析,快狗云 KuaiGou 机场性能与性价比深度评测
+WgetCloud评测,Review,https://wallzhihu.blog/review/wgetcloud.html,Review,P1,WgetCloud高端机场评测 - 华为云BGP专线高稳定性解析,WgetCloud 商务高端专线机场深度综合评测
+星云网络评测,Review,https://wallzhihu.blog/review/nebula.html,Review,P1,星云网络Nebula评测 - 极致轻量与月付低门槛机场实测,星云网络 Nebula 机场平价月付深度评测
+专线中转科普,Informational,https://wallzhihu.blog/blog/bgp-iplc-transit-explained.html,Blog,P2,直连、中转、BGP与IPLC专线有什么区别？机场底层线路科普,直连、中转、BGP与IPLC专线有什么区别？
+Shadowrocket规则,Tutorial,https://wallzhihu.blog/blog/shadowrocket-subscription-guide.html,Blog,P2,Shadowrocket小火箭订阅规则与分流策略进阶设置,Shadowrocket 订阅与规则分流高级配置教程
+Clash Verge教程,Tutorial,https://wallzhihu.blog/blog/clash-verge-rev-tutorial.html,Blog,P2,Clash Verge Rev全面替代方案实战 - 从安装到规则优化,新一代 Clash Verge Rev 客户端安装配置最佳实践
+翻墙隐私安全,Informational,https://wallzhihu.blog/blog/airport-security-and-privacy.html,Blog,P2,使用机场节点翻墙如何保护隐私安全？防DNS泄漏与合规边界,使用机场节点如何保护个人隐私安全与防范风险？
+IPLC词条,Informational,https://wallzhihu.blog/glossary/iplc-iepl.html,Glossary,P2,什么是IPLC和IEPL专线？网络跨境专线原理解析,IPLC 与 IEPL 跨境专线名词深度解析
+订阅链接词条,Informational,https://wallzhihu.blog/glossary/clash-subscribe.html,Glossary,P2,什么是机场订阅链接与分流规则？配置格式详解,机场订阅链接与客户端分流规则工作原理
+节点协议科普,Informational,https://wallzhihu.blog/glossary/protocols-ss-vless-trojan.html,Glossary,P2,主流翻墙协议科普：SS、SSR、V2Ray、Trojan与Hysteria2对比,Shadowsocks、VLESS、Trojan 与 Hysteria2 协议深度解析
+BGP中转词条,Informational,https://wallzhihu.blog/glossary/bgp-transit.html,Glossary,P2,什么是BGP多线中转？为什么机场中转比直连更稳定？,BGP 多线中转与跨境网络优化原理
+DNS泄漏词条,Informational,https://wallzhihu.blog/glossary/dns-leak.html,Glossary,P2,什么是DNS泄漏？翻墙时如何检测和杜绝真实IP泄露,DNS 泄漏产生机制与杜绝真实 IP 暴露的实操方案

@@ -1,0 +1,27 @@
+{
+  "name": "wallzhihu-blog",
+  "version": "1.0.0",
+  "description": "2026专业中文机场与梯子推荐门户 - Bing SEO 专业建站系统",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "node -e \"console.log('Build OK: Pure HTML/CSS static site ready for deployment to Cloudflare Pages.');\"",
+    "test": "node scripts/check-links.js && node scripts/audit-seo.js && node scripts/validate-content.js",
+    "check:links": "node scripts/check-links.js",
+    "audit:seo": "node scripts/audit-seo.js",
+    "validate:content": "node scripts/validate-content.js",
+    "indexnow": "node scripts/indexnow.js"
+  },
+  "keywords": [
+    "机场推荐",
+    "机场节点",
+    "性价比机场",
+    "梯子推荐",
+    "vpn",
+    "vpn机场",
+    "vpn节点",
+    "vpn推荐"
+  ],
+  "author": "WallZhihu",
+  "license": "MIT"
+}

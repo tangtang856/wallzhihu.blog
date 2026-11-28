@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadowrocket小火箭订阅规则与分流策略进阶设置 | WallZhihu</title>
+  <meta name="description" content="2026最新Shadowrocket小火箭高级进阶指南。手把手教你配置远程Rule规则集，实现国内直连、海外代理、Apple服务直连、广告拦截及节点自动测速优选。">
+  <meta name="keywords" content="Shadowrocket规则, 小火箭分流, 苹果小火箭进阶, 梯子订阅规则, 科学上网分流">
+  <link rel="canonical" href="https://wallzhihu.blog/blog/shadowrocket-subscription-guide.html">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wallzhihu.blog/blog/shadowrocket-subscription-guide.html">
+  <meta property="og:title" content="Shadowrocket小火箭订阅规则与分流策略进阶设置">
+  <meta property="og:description" content="玩转iOS最强网络工具Shadowrocket的高级分流与规则策略配置。">
+  
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo">
+        <span>WallZhihu</span>
+        <span class="brand-badge">2026 节点指南</span>
+      </a>
+      <button class="menu-toggle" aria-label="切换菜单" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">首页</a></li>
+          <li><a href="../recommend/budget.html" class="nav-link">机场推荐</a></li>
+          <li><a href="../ranking/overall.html" class="nav-link">机场排行</a></li>
+          <li><a href="../review/tagvpn.html" class="nav-link">机场评测</a></li>
+          <li><a href="../compare/index.html" class="nav-link">机场对比</a></li>
+          <li><a href="../guides/windows.html" class="nav-link">使用教程</a></li>
+          <li><a href="how-to-choose-airport.html" class="nav-link active">博客文章</a></li>
+          <li><a href="../compare/index.html" class="btn-header-cta">对比工具</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <ul class="breadcrumb">
+      <li><a href="../index.html">首页</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li><a href="how-to-choose-airport.html">博客文章</a></li>
+      <li class="breadcrumb-sep">/</li>
+      <li>小火箭进阶规则配置指南</li>
+    </ul>
+  </div>
+
+  <main class="container prose-container" style="padding-bottom: 4rem;">
+    <div class="article-header">
+      <span class="badge badge-primary">iOS 进阶实战</span>
+      <h1 style="margin-top: 0.5rem;">Shadowrocket 订阅与规则分流高级配置教程</h1>
+      <div class="article-meta">
+        <span>作者：WallZhihu 技术组</span>
+        <span>发布日期：2026-11-21</span>
+        <span>阅读时长：6 分钟</span>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <h2>一、理解“全局路由”的三大模式</h2>
+      <p>
+        打开 Shadowrocket 主界面，正中最重要的选项即为<strong>全局路由</strong>：
+      </p>
+      <ul>
+        <li><strong>配置 (Config) —— 强烈推荐：</strong>根据预设的网址规则智能判断：大陆域名和 IP 直接直连（DIRECT），海外被墙网站走选定节点代理（PROXY），遇到广告域名直接阻断（REJECT）；</li>
+        <li><strong>代理 (Proxy)：</strong>强制所有流量（包括打开微信、百度、淘宝）全部走代理节点。会导致访问国内极慢且浪费机场流量；</li>
+        <li><strong>直连 (Direct)：</strong>相当于关闭代理，所有流量均直连。</li>
+      </ul>
+
+      <h2>二、如何导入第三方优化规则文件</h2>
+      <p>
+        系统默认规则库更新较慢。我们可以导入社区维护的高效规则（如 ACL4SSR 或 Loyalsoldier 规则）：
+      </p>
+      <ol>
+        <li>在 Shadowrocket 底部导航栏点击 <strong>“配置”</strong>；</li>
+        <li>点击右上角 <strong>“+”</strong> 号，输入规则文件的远程 URL；</li>
+        <li>下载成功后点击该远程配置文件，选择 <strong>“使用配置”</strong>；</li>
+        <li>点击当前生效规则右侧的 <strong>“ⓘ”</strong> 图标，进入规则列表，即可针对特定应用（如 ChatGPT、Netflix）单独指定出口节点。</li>
+      </ol>
+
+      <h2>三、配置自动节点健康检查与测速</h2>
+      <p>
+        在首页节点列表上方，点击“连通性测试”可一键获知当前所有节点的 HTTP 延迟，优先选择绿色低延迟专线节点连接。
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 WallZhihu.blog · <a href="../index.html" style="color: #94a3b8;">返回首页</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
