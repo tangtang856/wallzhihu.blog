@@ -33,6 +33,14 @@ for (const entry of distEntries) {
   const dest = path.join(rootDir, entry);
   copyRecursive(src, dest);
 }
+
+// Also ensure public/images is explicitly mirrored to root images
+const publicImages = path.join(rootDir, 'public', 'images');
+const rootImages = path.join(rootDir, 'images');
+if (fs.existsSync(publicImages)) {
+  copyRecursive(publicImages, rootImages);
+}
+
 console.log('✓ Copied all files to repository root.');
 
 // 2. Fix all root-absolute paths in HTML files to strictly relative paths
@@ -63,9 +71,11 @@ for (const filePath of htmlFiles) {
   content = content.replace(/href="\/"/g, `href="${prefix}index.html"`);
   content = content.replace(/href="\/_astro\//g, `href="${prefix}_astro/`);
   content = content.replace(/src="\/_astro\//g, `src="${prefix}_astro/`);
-  content = content.replace(/src="\/images\//g, `src="${prefix}images/`);
-  content = content.replace(/url\(['"]?\/images\//g, `url('${prefix}images/`);
+  content = content.replace(/src="\/favicon\.svg"/g, `src="${prefix}favicon.svg"`);
   content = content.replace(/href="\/favicon\.svg"/g, `href="${prefix}favicon.svg"`);
+
+  // Robust replacement for all /images/ references (src, url, etc.)
+  content = content.replace(/\/images\//g, `${prefix}images/`);
 
   content = content.replace(/href="\/compare\/"/g, `href="${prefix}compare/index.html"`);
   content = content.replace(/href="\/compare"/g, `href="${prefix}compare/index.html"`);
